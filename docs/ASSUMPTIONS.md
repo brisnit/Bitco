@@ -140,6 +140,18 @@ defined for a server-side implementation.
 None is needed while nothing is transmitted. One will be required once analytics
 are connected.
 
-**24. `site.url` points at `https://www.bitcobits.com`.**
+**24. Email CTAs route to a review inbox, and no address is displayed.**
+Every `mailto:` on the site points at `site.inboxEmail` and renders an action
+label ("Email a specialist") rather than the address, so the visible text and
+the link never contradict each other. Bitco's published address
+(`site.email`) is retained in config but is not currently used anywhere.
+
+*Worth knowing:* a `mailto:` href still contains the address in the page HTML
+source, so it is readable by anyone viewing source and harvestable by
+scrapers. Hiding it from the rendered text does not hide it from bots. If the
+address must stay genuinely private, route enquiries through the quote form
+(`LeadProvider`) instead of `mailto:` and drop the email CTAs entirely.
+
+**25. `site.url` points at `https://www.bitcobits.com`.**
 Used for canonicals, sitemap and structured data. Update if the launch domain
 differs.

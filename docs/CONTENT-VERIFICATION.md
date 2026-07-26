@@ -17,7 +17,8 @@ Bitco confirmation · **D** demonstration data that must be replaced.
 | V | Bitco Inc. | `src/lib/site.ts` | Correct legal entity name for the footer and structured data. |
 | V | 5528 Gusher Court, Bakersfield, CA 93308 | `src/lib/site.ts` | Is this the shipping/receiving address? Is will-call available? Any suite number? |
 | V | 661.834.4348 | `src/lib/site.ts` | Does this reach a person outside business hours? Should urgent requests use a different number? |
-| V | Sales@BitcoBits.com | `src/lib/site.ts` | Which inbox should receive quote requests and urgent flags? |
+| V | Sales@BitcoBits.com | `src/lib/site.ts` (`email`) | Bitco's published address. Currently **not used anywhere** — see email routing below. Which inbox should receive quote requests and urgent flags at launch? |
+| P | Email routing inbox | `src/lib/site.ts` (`inboxEmail`) | Every email CTA points here while the prototype is under review. Repoint at Bitco's inbox before launch — it is the only change needed. |
 | P | Business hours | `src/app/contact/page.tsx` | Currently stated as unpublished. Supply hours, time zone and after-hours handling. |
 | P | Service area | site-wide | "West Coast" is used as positioning. Confirm the states Bitco ships to and whether any should be named. |
 | P | Social profiles | footer | None are linked. Add `sameAs` entries to `organizationJsonLd()` if Bitco has profiles. |
@@ -164,6 +165,9 @@ practice. Each needs a technical read.
 
 - [ ] `npm run build` clean, `npx tsc --noEmit` clean, `npm run lint` clean
 - [ ] `site.url` in `src/lib/site.ts` set to the production domain
+- [ ] `site.inboxEmail` repointed from the review inbox to Bitco's own
+- [ ] `email` restored to `organizationJsonLd()` and `localBusinessJsonLd()` in
+      `src/lib/seo.tsx` once the public address is the one being used
 - [ ] Analytics vendor connected in `src/lib/analytics.ts`
 - [ ] `LeadProvider` connected to a real destination and tested end to end
 - [ ] Open Graph image supplied (none ships with the prototype)

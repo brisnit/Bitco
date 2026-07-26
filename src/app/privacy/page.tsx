@@ -36,7 +36,7 @@ const sections = [
   {
     heading: "Contact",
     body: [
-      `Questions about privacy can go to ${site.email} or ${site.phone}. Postal mail: ${site.legalName}, ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}.`,
+      `Questions about privacy can go to ${site.phone}, or by email through the contact page. Postal mail: ${site.legalName}, ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}.`,
     ],
   },
 ];

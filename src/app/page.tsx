@@ -122,7 +122,7 @@ const homeFaq = [
   },
   {
     question: "Where is Bitco located?",
-    answer: `Bitco is located at ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}. Call ${site.phone} or email ${site.email}.`,
+    answer: `Bitco is located at ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}. Call ${site.phone}, or use the contact page to reach a drilling specialist by email.`,
   },
 ];
 

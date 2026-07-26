@@ -11,12 +11,12 @@ import {
   localBusinessJsonLd,
   pageMetadata,
 } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { mailtoHref, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Reach Bitco in Bakersfield, California. Call 661.834.4348, email Sales@BitcoBits.com, or send an organized request through Bitco AI.",
+    "Reach Bitco in Bakersfield, California. Call 661.834.4348, email a drilling specialist, or send an organized request through Bitco AI.",
   path: "/contact",
   keywords: [
     "Bakersfield drill bit supplier contact",
@@ -121,8 +121,13 @@ export default function ContactPage() {
                     <EmailLink
                       location="contact-page"
                       showIcon={false}
-                      className="text-[1.0625rem] text-navy/80 hover:text-orange-700"
-                    />
+                      className="text-[1.0625rem] font-medium text-navy/80 underline underline-offset-4 hover:text-orange-700"
+                    >
+                      Email a Bitco specialist
+                    </EmailLink>
+                    <p className="mt-1 text-[0.8125rem] leading-snug text-navy/65">
+                      Opens your mail app with the subject line filled in.
+                    </p>
                   </div>
                 </div>
 
@@ -186,7 +191,9 @@ export default function ContactPage() {
                         </ButtonLink>
                       ) : (
                         <AnchorButton
-                          href={`mailto:${site.email}`}
+                          href={mailtoHref(
+                            "Bitco enquiry — purchase order / documentation",
+                          )}
                           variant="outline"
                           size="md"
                         >

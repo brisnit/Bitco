@@ -43,7 +43,7 @@ const sections = [
   {
     heading: "Contact",
     body: [
-      `Questions about these terms can go to ${site.email} or ${site.phone}.`,
+      `Questions about these terms can go to ${site.phone}, or by email through the contact page.`,
     ],
   },
 ];

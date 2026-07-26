@@ -43,6 +43,11 @@ prototype runs entirely on mock providers.
 | **Demonstration** | The 26-record product catalog, all availability statuses, and every Bitco AI recommendation. |
 | **Pending Bitco approval** | Product taxonomy, application coverage, service offerings, resource articles, business hours, and the legal pages. |
 
+**Email routing.** Every email CTA points at `site.inboxEmail` and shows an
+action label rather than an address — no email address is rendered anywhere on
+the site. `site.email` holds Bitco's published address for launch. Repointing
+`inboxEmail` is the only change needed to redirect enquiries.
+
 The register lives in two places, kept in step:
 
 - `src/lib/content-flags.ts` — machine-readable

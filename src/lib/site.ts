@@ -5,6 +5,18 @@
  * Address, phone and email below are taken from the public Bitco website.
  * Everything marked `PENDING_BITCO` in `src/lib/content-flags.ts` is
  * placeholder content that must be confirmed before production launch.
+ *
+ * EMAIL ROUTING
+ * Two addresses, used for different purposes:
+ *
+ *   `email`      Bitco's published business address. Used only in structured
+ *                data, where the schema describes the business itself.
+ *   `inboxEmail` Where every mailto: CTA on the site actually goes. Set to a
+ *                project inbox while the prototype is under review, and never
+ *                rendered as visible text anywhere on the site.
+ *
+ * At launch, point `inboxEmail` at whichever Bitco inbox should receive
+ * enquiries. Nothing else needs to change.
  */
 
 export const site = {
@@ -28,9 +40,24 @@ export const site = {
   },
   phone: "661.834.4348",
   phoneRaw: "+16618344348",
+  /** Bitco's published business address — structured data only. */
   email: "Sales@BitcoBits.com",
+  /** Destination for every email CTA. Never rendered as visible text. */
+  inboxEmail: "Eranhenderson@gmail.com",
   geo: { lat: 35.4372, lng: -119.0187 },
 } as const;
+
+/** Subject line prefilled on email CTAs, so enquiries are easy to triage. */
+export const EMAIL_SUBJECT = "Bitco enquiry — downhole drilling";
+
+/**
+ * Builds a mailto: href for the routing inbox.
+ * Always use this rather than composing `mailto:` by hand, so the destination
+ * stays in one place.
+ */
+export function mailtoHref(subject: string = EMAIL_SUBJECT): string {
+  return `mailto:${site.inboxEmail}?subject=${encodeURIComponent(subject)}`;
+}
 
 export const addressLine = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 

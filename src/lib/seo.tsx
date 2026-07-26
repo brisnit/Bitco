@@ -92,7 +92,9 @@ export function organizationJsonLd() {
     "@id": `${site.url}/#organization`,
     name: site.legalName,
     url: site.url,
-    email: site.email,
+    // `email` is deliberately omitted while the site routes enquiries to a
+    // project inbox. Publishing that address in structured data would put it
+    // in front of crawlers. Restore Bitco's own sales address at launch.
     telephone: site.phone,
     description: site.description,
     address: {
@@ -107,7 +109,6 @@ export function organizationJsonLd() {
       {
         "@type": "ContactPoint",
         telephone: site.phone,
-        email: site.email,
         contactType: "sales",
         areaServed: "US",
         availableLanguage: ["English"],
@@ -125,7 +126,7 @@ export function localBusinessJsonLd() {
     image: `${site.url}/brand/bitco-mark-dark.png`,
     url: site.url,
     telephone: site.phone,
-    email: site.email,
+    // See organizationJsonLd — email omitted for the same reason.
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",

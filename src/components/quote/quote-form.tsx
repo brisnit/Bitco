@@ -359,7 +359,7 @@ export function QuoteForm() {
                       ? "text-navy"
                       : step > s.id
                         ? "text-success"
-                        : "text-navy/65",
+                        : "text-navy/72",
                   )}
                 >
                   {s.label}
@@ -567,11 +567,11 @@ export function QuoteForm() {
                   className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-navy/80"
                 >
                   Formation
-                  <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/65">
+                  <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/72">
                     optional
                   </span>
                 </label>
-                <p className="text-[0.8125rem] leading-snug text-navy/65">
+                <p className="text-[0.8125rem] leading-snug text-navy/72">
                   Type it or pick from the list.
                 </p>
                 <ComboInput
@@ -589,11 +589,11 @@ export function QuoteForm() {
                   className="font-display text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-navy/80"
                 >
                   Connection
-                  <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/65">
+                  <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/72">
                     optional
                   </span>
                 </label>
-                <p className="text-[0.8125rem] leading-snug text-navy/65">
+                <p className="text-[0.8125rem] leading-snug text-navy/72">
                   Confirmed rather than assumed, if you have it.
                 </p>
                 <ComboInput
@@ -732,7 +732,7 @@ export function QuoteForm() {
                         <span className="block truncate font-display text-[0.875rem] font-bold text-navy">
                           {a.name}
                         </span>
-                        <span className="block text-[0.75rem] text-navy/65">
+                        <span className="block text-[0.75rem] text-navy/72">
                           Document received · {a.sizeLabel} · attached to this
                           request
                         </span>
@@ -744,7 +744,7 @@ export function QuoteForm() {
                             list.filter((x) => x.id !== a.id),
                           )
                         }
-                        className="flex h-9 w-9 items-center justify-center rounded-sm border border-navy/18 text-navy/70 hover:border-error hover:text-error"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm border border-navy/18 text-navy/72 hover:border-error hover:text-error"
                       >
                         <Trash2 aria-hidden className="h-4 w-4" />
                         <span className="sr-only">Remove {a.name}</span>
@@ -754,7 +754,7 @@ export function QuoteForm() {
                 </ul>
               ) : null}
 
-              <p className="mt-3 text-[0.75rem] leading-relaxed text-navy/65">
+              <p className="mt-3 text-[0.75rem] leading-relaxed text-navy/72">
                 In this prototype files are recorded but not uploaded anywhere,
                 and nothing analyses the image. A specialist reviews attachments
                 on a live deployment.
@@ -894,7 +894,7 @@ export function QuoteForm() {
                     },
                   ]}
                 />
-                <p className="mt-3 text-[0.8125rem] leading-relaxed text-navy/65">
+                <p className="mt-3 text-[0.8125rem] leading-relaxed text-navy/72">
                   Recommendations are preliminary and must be confirmed by a
                   Bitco drilling specialist before purchase or field use.
                 </p>
@@ -929,7 +929,7 @@ export function QuoteForm() {
             </Button>
           )}
 
-          <span className="text-[0.8125rem] text-navy/65">
+          <span className="text-[0.8125rem] text-navy/72">
             Step {step + 1} of {STEPS.length}
           </span>
         </div>
@@ -964,7 +964,7 @@ export function QuoteForm() {
         </div>
 
         <div className="rounded-md border border-navy/12 bg-cream p-6">
-          <h2 className="eyebrow mb-3 text-navy/65">What speeds this up</h2>
+          <h2 className="eyebrow mb-3 text-navy/72">What speeds this up</h2>
           <ul className="flex flex-col gap-2 text-[0.875rem] leading-relaxed text-navy/75">
             {[
               "Finished hole diameter",

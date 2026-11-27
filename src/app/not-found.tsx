@@ -10,7 +10,7 @@ export default function NotFound() {
       <div aria-hidden className="absolute inset-0 texture-steel" />
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(700px_360px_at_30%_10%,rgba(41,108,142,0.4),transparent_62%)]"
+        className="absolute inset-0 bg-[radial-gradient(700px_360px_at_30%_10%,rgba(59,91,143,0.4),transparent_62%)]"
       />
       <Container className="relative">
         <div className="max-w-2xl">

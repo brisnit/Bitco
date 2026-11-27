@@ -57,7 +57,7 @@ export default async function ServicesPage() {
       <Section surface="warm" className="py-12 md:py-14">
         <Container>
           <nav aria-label="Services on this page">
-            <h2 className="eyebrow mb-4 text-navy/65">On this page</h2>
+            <h2 className="eyebrow mb-4 text-navy/72">On this page</h2>
             <ul className="flex flex-wrap gap-2">
               {services.map((service) => (
                 <li key={service.slug}>
@@ -108,7 +108,7 @@ export default async function ServicesPage() {
                 </p>
 
                 <div className="mt-2">
-                  <h3 className="eyebrow mb-3 text-navy/65">How it runs</h3>
+                  <h3 className="eyebrow mb-3 text-navy/72">How it runs</h3>
                   <ol className="flex flex-col gap-3">
                     {service.whatHappens.map((step, i) => (
                       <li key={step} className="flex items-start gap-3">

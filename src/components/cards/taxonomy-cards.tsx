@@ -14,9 +14,11 @@ import {
 import Link from "next/link";
 import * as React from "react";
 import { BitFigure } from "@/components/art/bit-figure";
+import { ProductPlate } from "@/components/art/product-plate";
 import { Badge } from "@/components/ui/badge";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { applicationBySlug } from "@/lib/data/applications";
+import { familyPhoto } from "@/lib/media";
 import type {
   ApplicationProfile,
   ProductFamily,
@@ -32,61 +34,83 @@ import { cn } from "@/lib/utils";
 export function FamilyCard({
   family,
   className,
+  index,
 }: {
   family: ProductFamily;
   className?: string;
+  /** Catalog position, shown as a technical index (01, 02 …). */
+  index?: number;
 }) {
+  const photo = familyPhoto[family.slug];
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-md border border-navy/12 bg-white shadow-plate",
-        "transition-shadow duration-200 hover:shadow-raised",
+        "group relative flex flex-col border border-navy/12 bg-white",
+        "transition-[border-color,box-shadow] duration-300 hover:border-navy/30 hover:shadow-raised",
         className,
       )}
     >
-      <div className="relative aspect-16/10 overflow-hidden bg-navy">
-        <div className="absolute inset-0 texture-steel" />
-        <div className="absolute inset-0 bg-[radial-gradient(600px_300px_at_25%_0%,rgba(41,108,142,0.4),transparent_62%)]" />
-        <div className="absolute inset-0 p-8">
-          <BitFigure kind={family.art} seed={family.name.length} tone="dark" />
+      <ProductPlate
+        photo={photo}
+        art={family.art}
+        seed={family.name.length}
+        className="aspect-4/3"
+        inset={photo ? "px-10 pb-9 pt-12" : "p-12"}
+      >
+        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4">
+          <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-cyan/85">
+            {family.shortName}
+          </span>
+          {index !== undefined ? (
+            <span aria-hidden className="figure-num text-2xl text-white/50">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+          ) : null}
         </div>
-      </div>
+      </ProductPlate>
+      <span
+        aria-hidden
+        className="h-0.5 w-full origin-left scale-x-[0.18] bg-orange transition-transform duration-500 ease-[var(--ease-industrial)] group-hover:scale-x-100"
+      />
 
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <div className="flex flex-col gap-2">
-          <h3 className="text-xl">{family.name}</h3>
+      <div className="flex flex-1 flex-col gap-5 p-6">
+        <div className="flex flex-col gap-2.5">
+          <h3 className="text-[1.625rem] leading-none [font-stretch:82%]">
+            {family.name}
+          </h3>
           <p className="text-sm leading-relaxed text-navy/75">{family.summary}</p>
         </div>
 
-        <div className="flex flex-col gap-3 text-[0.8125rem]">
-          <div>
-            <p className="eyebrow mb-1.5 text-navy/65">Typical applications</p>
-            <p className="text-navy/75">
+        <dl className="flex flex-col text-[0.8125rem]">
+          <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-t border-navy/10 py-2.5">
+            <dt className="eyebrow pt-0.5 text-[0.625rem] text-navy/72">Applications</dt>
+            <dd className="text-navy/80">
               {family.typicalApplications
                 .slice(0, 4)
                 .map((a) => applicationBySlug.get(a)?.shortName ?? a)
                 .join(" · ")}
-            </p>
+            </dd>
           </div>
-          <div>
-            <p className="eyebrow mb-1.5 text-navy/65">Key specifications</p>
-            <p className="text-navy/75">
+          <div className="grid grid-cols-[7.5rem_1fr] gap-3 border-y border-navy/10 py-2.5">
+            <dt className="eyebrow pt-0.5 text-[0.625rem] text-navy/72">Key specs</dt>
+            <dd className="text-navy/80">
               {family.keySpecFields.slice(0, 4).join(" · ")}
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
 
-        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-navy/10 pt-4">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
           <Link
             href={`/products/${family.slug}`}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm bg-navy px-3.5 font-display text-[0.8125rem] font-bold text-warm-white transition-colors hover:bg-deep"
+            className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-navy px-4 font-display text-[0.8125rem] font-bold text-warm-white transition-colors hover:bg-ink"
           >
             Explore
+            <span className="sr-only"> {family.name}</span>
             <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
           <Link
             href={`/find-your-bit?topic=${encodeURIComponent(family.name)}`}
-            className="inline-flex h-10 items-center gap-1.5 rounded-sm border-2 border-navy/20 px-3.5 font-display text-[0.8125rem] font-bold text-navy transition-colors hover:border-orange hover:text-orange-700"
+            className="inline-flex h-11 items-center gap-1.5 rounded-sm border border-navy/25 px-4 font-display text-[0.8125rem] font-bold text-navy transition-colors hover:border-orange hover:text-orange-700"
           >
             <Sparkles aria-hidden className="h-4 w-4" />
             Ask Bitco AI
@@ -113,16 +137,17 @@ export function ApplicationCard({
     <Link
       href={`/applications/${application.slug}`}
       className={cn(
-        "group relative flex min-h-52 flex-col justify-between overflow-hidden rounded-md",
-        "border border-white/10 bg-deep p-6 text-warm-white transition-colors duration-200",
-        "hover:border-orange/60 hover:bg-[#0a3454]",
+        "group relative flex min-h-60 flex-col justify-between overflow-hidden",
+        "border border-white/10 bg-charcoal/80 p-6 text-warm-white transition-colors duration-300",
+        "before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-orange before:transition-transform before:duration-500 hover:before:scale-x-100",
+        "hover:border-white/25 hover:bg-[#222b38]",
         className,
       )}
     >
       <div aria-hidden className="absolute inset-0 texture-steel opacity-70" />
       <div
         aria-hidden
-        className="absolute -bottom-12 -right-12 h-40 w-40 opacity-15 transition-opacity duration-300 group-hover:opacity-28"
+        className="absolute -bottom-10 -right-10 h-44 w-44 opacity-[0.12] transition-[opacity,transform] duration-500 group-hover:-translate-x-2 group-hover:opacity-25"
       >
         <BitFigure
           kind={
@@ -142,13 +167,13 @@ export function ApplicationCard({
       </div>
 
       <div className="relative flex flex-col gap-2">
-        <h3 className="text-xl text-warm-white">{application.name}</h3>
+        <h3 className="text-2xl leading-none text-white [font-stretch:84%]">{application.name}</h3>
         <p className="max-w-md text-sm leading-relaxed text-warm-white/72">
           {application.summary}
         </p>
       </div>
 
-      <span className="relative mt-5 inline-flex items-center gap-2 font-display text-[0.8125rem] font-bold text-amber">
+      <span className="relative mt-6 inline-flex items-center gap-2 font-display text-[0.8125rem] font-bold text-amber">
         Start with the job
         <ArrowRight
           aria-hidden
@@ -186,12 +211,12 @@ export function ServiceCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-4 rounded-md border border-navy/12 bg-white p-6 shadow-plate",
+        "flex flex-col gap-4 border-t-2 border-navy bg-white p-6 transition-colors hover:border-orange",
         className,
       )}
     >
       <div className="flex items-start justify-between gap-4">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-navy text-amber">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-amber">
           {serviceIcons[service.icon] ?? <Wrench aria-hidden className="h-5 w-5" />}
         </span>
         {showPendingFlag && service.pendingConfirmation ? (
@@ -200,7 +225,7 @@ export function ServiceCard({
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-lg">{service.name}</h3>
+        <h3 className="text-xl leading-tight [font-stretch:86%]">{service.name}</h3>
         <p className="font-display text-sm font-semibold text-orange-700">
           {service.outcome}
         </p>
@@ -232,20 +257,20 @@ export function ResourceCard({
   return (
     <article
       className={cn(
-        "group flex flex-col gap-3 rounded-md border border-navy/12 bg-white p-6 shadow-plate",
-        "transition-shadow duration-200 hover:shadow-raised",
+        "group relative flex flex-col gap-3 border-t border-navy/20 bg-transparent py-6 pr-4",
+        "before:absolute before:left-0 before:top-[-1px] before:h-0.5 before:w-10 before:bg-orange before:transition-[width] before:duration-500 hover:before:w-full",
         className,
       )}
     >
       <div className="flex items-center gap-3">
         <Badge tone="neutral">{article.category}</Badge>
-        <span className="flex items-center gap-1.5 text-[0.8125rem] text-navy/65">
+        <span className="flex items-center gap-1.5 text-[0.8125rem] text-navy/72">
           <Clock aria-hidden className="h-3.5 w-3.5" />
           {article.readMinutes} min
         </span>
       </div>
 
-      <h3 className="text-lg leading-snug">
+      <h3 className="text-xl leading-tight [font-stretch:86%]">
         <TrackedLink
           href={`/resources/${article.slug}`}
           event="resource_opened"

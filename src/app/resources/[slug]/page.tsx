@@ -69,7 +69,7 @@ export default async function ResourceArticlePage({
             <article className="max-w-(--container-reading)">
               <div className="mb-8 flex flex-wrap items-center gap-3 border-b border-navy/12 pb-6">
                 <Badge tone="neutral">{article.category}</Badge>
-                <span className="flex items-center gap-1.5 text-[0.8125rem] text-navy/65">
+                <span className="flex items-center gap-1.5 text-[0.8125rem] text-navy/72">
                   <Clock aria-hidden className="h-3.5 w-3.5" />
                   {article.readMinutes} minute read
                 </span>
@@ -155,7 +155,7 @@ export default async function ResourceArticlePage({
 
               {related.length ? (
                 <div className="rounded-md border border-navy/12 bg-white p-6">
-                  <h2 className="eyebrow mb-3 text-navy/65">Related reading</h2>
+                  <h2 className="eyebrow mb-3 text-navy/72">Related reading</h2>
                   <ul className="flex flex-col gap-3">
                     {related.map((r) => (
                       <li key={r.slug}>
@@ -166,7 +166,7 @@ export default async function ResourceArticlePage({
                           <span className="font-display text-[0.9375rem] font-bold leading-snug text-navy group-hover:text-orange-700">
                             {r.title}
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[0.8125rem] text-navy/65">
+                          <span className="inline-flex items-center gap-1 text-[0.8125rem] text-navy/72">
                             {r.readMinutes} min
                             <ArrowRight aria-hidden className="h-3 w-3" />
                           </span>

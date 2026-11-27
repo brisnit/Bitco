@@ -212,10 +212,10 @@ export function ProductExplorer({
             setFilters((f) => ({ ...f, size: e.target.value }))
           }
           placeholder='e.g. 12-1/4"'
-          className="h-11 w-full rounded-sm border-2 border-navy/18 bg-white px-3 text-navy placeholder:text-navy/62 focus:border-orange focus:outline-none"
+          className="h-11 w-full rounded-sm border-2 border-navy/18 bg-white px-3 text-navy placeholder:text-navy/72 focus:border-orange focus:outline-none"
         />
         {parsedSize ? (
-          <p className="mt-1.5 text-[0.8125rem] text-navy/70">
+          <p className="mt-1.5 text-[0.8125rem] text-navy/72">
             Showing families quoted around {formatInches(parsedSize)}.
           </p>
         ) : null}
@@ -367,7 +367,7 @@ export function ProductExplorer({
             </label>
             <Search
               aria-hidden
-              className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/62"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/72"
             />
             <input
               id="product-search"
@@ -375,14 +375,14 @@ export function ProductExplorer({
               value={filters.q}
               onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
               placeholder="Search by name, tag, connection or part reference"
-              className="h-12 w-full rounded-sm border-2 border-navy/18 bg-white pl-11 pr-3 text-navy placeholder:text-navy/62 focus:border-orange focus:outline-none"
+              className="h-12 w-full rounded-sm border-2 border-navy/18 bg-white pl-11 pr-3 text-navy placeholder:text-navy/72 focus:border-orange focus:outline-none"
             />
           </div>
 
           <div className="flex min-w-0 flex-wrap items-center gap-3">
             <label
               htmlFor="product-sort"
-              className="shrink-0 font-display text-[0.8125rem] font-bold uppercase tracking-[0.07em] text-navy/70"
+              className="shrink-0 font-display text-[0.8125rem] font-bold uppercase tracking-[0.07em] text-navy/72"
             >
               Sort
             </label>
@@ -510,7 +510,7 @@ function FilterGroup({
 }) {
   return (
     <fieldset className="border-t border-navy/12 pt-4">
-      <legend className="eyebrow mb-3 text-navy/65">{label}</legend>
+      <legend className="eyebrow mb-3 text-navy/72">{label}</legend>
       <div className="flex flex-col gap-1.5">{children}</div>
     </fieldset>
   );

@@ -86,7 +86,7 @@ export default function ContactPage() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-orange"
                   />
                   <div>
-                    <p className="eyebrow mb-1 text-navy/65">Address</p>
+                    <p className="eyebrow mb-1 text-navy/72">Address</p>
                     <p className="text-[1.0625rem] leading-relaxed text-navy/80">
                       {site.address.street}
                       <br />
@@ -102,7 +102,7 @@ export default function ContactPage() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-orange"
                   />
                   <div>
-                    <p className="eyebrow mb-1 text-navy/65">Phone</p>
+                    <p className="eyebrow mb-1 text-navy/72">Phone</p>
                     <PhoneLink
                       location="contact-page"
                       showIcon={false}
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-orange"
                   />
                   <div>
-                    <p className="eyebrow mb-1 text-navy/65">Email</p>
+                    <p className="eyebrow mb-1 text-navy/72">Email</p>
                     <EmailLink
                       location="contact-page"
                       showIcon={false}
@@ -125,7 +125,7 @@ export default function ContactPage() {
                     >
                       Email a Bitco specialist
                     </EmailLink>
-                    <p className="mt-1 text-[0.8125rem] leading-snug text-navy/65">
+                    <p className="mt-1 text-[0.8125rem] leading-snug text-navy/72">
                       Opens your mail app with the subject line filled in.
                     </p>
                   </div>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-orange"
                   />
                   <div>
-                    <p className="eyebrow mb-1 text-navy/65">Hours</p>
+                    <p className="eyebrow mb-1 text-navy/72">Hours</p>
                     <p className="text-[0.9375rem] leading-relaxed text-navy/72">
                       Business hours are not published on this prototype. Bitco
                       should confirm hours and after-hours handling before

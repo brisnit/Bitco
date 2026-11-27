@@ -5,74 +5,87 @@ import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Brand mark supplied by Bitco (tricone over a banner wordmark).
- * Two versions ship: navy for light surfaces, white for dark surfaces.
+ * Approved BITCO logo (v7.7.3 trade show master), built from the original
+ * outlined vector paths by `tools/build_web_brand_assets.py`. Proportions,
+ * spacing and the orange rule are exactly those of the approved lockup.
+ *
+ * - `lockup`   BITCO / DRILLING TOOLS / orange rule — primary.
+ * - `wordmark` BITCO only — compact contexts where the lockup's second line
+ *              would fall below a legible size (mobile header).
+ *
+ * `variant="light"` is white artwork for dark surfaces; `"dark"` is navy
+ * artwork for light surfaces.
  */
-export function BitcoMark({
-  variant = "dark",
+const LOCKUP_RATIO = 3648 / 1702.45;
+const WORDMARK_RATIO = 3648 / 816;
+
+export function BitcoLogo({
+  variant = "light",
+  form = "lockup",
+  height = 48,
   className,
-  size = 44,
+  preload = false,
 }: {
-  /** `dark` = navy artwork for light backgrounds. */
   variant?: "dark" | "light";
+  form?: "lockup" | "wordmark";
+  height?: number;
   className?: string;
-  size?: number;
+  preload?: boolean;
 }) {
+  const ratio = form === "lockup" ? LOCKUP_RATIO : WORDMARK_RATIO;
+  const file = form === "lockup" ? "bitco-logo" : "bitco-wordmark";
   return (
     <Image
-      src={
-        variant === "dark"
-          ? "/brand/bitco-mark-dark.png"
-          : "/brand/bitco-mark-light.png"
-      }
+      src={`/brand/${file}-${variant}.svg`}
       alt=""
-      width={size}
-      height={Math.round((size * 212) / 202)}
-      className={cn("h-auto w-auto select-none", className)}
-      priority
+      width={Math.round(height * ratio)}
+      height={height}
+      unoptimized
+      preload={preload}
+      className={cn("block select-none", className)}
+      style={{ height, width: "auto" }}
     />
   );
 }
 
+/** Home link carrying the logo — used in header, mobile nav and footer. */
 export function LogoLockup({
   variant = "dark",
   className,
-  showTagline = true,
-  size = 42,
+  size = 48,
+  compact = false,
 }: {
   variant?: "dark" | "light";
   className?: string;
-  showTagline?: boolean;
   size?: number;
+  /** Swap to the wordmark below the `sm` breakpoint. */
+  compact?: boolean;
 }) {
-  const light = variant === "light";
   return (
     <Link
       href="/"
-      className={cn("group flex items-center gap-3", className)}
+      className={cn("group flex items-center", className)}
       aria-label={`${site.legalName} — home`}
     >
-      <BitcoMark variant={variant} size={size} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-[1.375rem] font-extrabold tracking-[-0.03em]",
-            light ? "text-warm-white" : "text-navy",
-          )}
-        >
-          BITCO
-        </span>
-        {showTagline ? (
-          <span
-            className={cn(
-              "mt-1 font-display text-[0.5625rem] font-bold uppercase tracking-[0.19em]",
-              light ? "text-cyan" : "text-orange-700",
-            )}
-          >
-            Downhole Drilling
-          </span>
-        ) : null}
-      </span>
+      {compact ? (
+        <>
+          <BitcoLogo
+            variant={variant}
+            form="wordmark"
+            height={Math.round(size * 0.46)}
+            className="sm:hidden"
+            preload
+          />
+          <BitcoLogo
+            variant={variant}
+            height={size}
+            className="hidden sm:block"
+            preload
+          />
+        </>
+      ) : (
+        <BitcoLogo variant={variant} height={size} preload />
+      )}
     </Link>
   );
 }

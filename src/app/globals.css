@@ -7,41 +7,50 @@
    ========================================================================== */
 
 @theme {
-  /* --- Color: primary ------------------------------------------------- */
-  --color-orange: #ff6100;
-  --color-orange-600: #e55600;
-  --color-orange-700: #b84600;
-  --color-navy: #032641;
-  --color-deep: #082d49;
+  /* ------------------------------------------------------------------
+     Palette — derived from the approved BITCO v7.7.3 backdrop (RGB master).
+     Token NAMES are kept from the prototype so every component re-skins
+     from this one block; VALUES now follow the approved brand.
+     ------------------------------------------------------------------ */
 
-  /* --- Color: warm neutrals ------------------------------------------- */
-  --color-warm-white: #f8f6f1;
-  --color-cream: #f1ebdd;
-  --color-sand: #ddd4c2;
-  --color-stone: #b7aa95;
+  /* --- Brand primaries -------------------------------------------------- */
+  --color-orange: #ff6100; /* BITCO Orange — actions, rules, selection   */
+  --color-orange-600: #e05500;
+  --color-orange-700: #a84000; /* orange text on light surfaces (≥ 5:1)    */
+  --color-navy: #1e3263; /* BITCO Navy — brand surfaces + text on light   */
+  --color-deep: #172851; /* navy, pressed / hover                         */
 
-  /* --- Color: dark ---------------------------------------------------- */
-  --color-ink: #0b0d10;
-  --color-charcoal: #151617;
-  --color-slate: #2b3136;
+  /* --- Architectural neutrals (light sections) ------------------------ */
+  --color-warm-white: #f4f3ef; /* architectural off-white                 */
+  --color-cream: #e9e8e3; /* secondary light surface                      */
+  --color-sand: #d3d2cc; /* rules on light                                */
+  --color-stone: #b8bec5; /* machined steel                               */
 
-  /* --- Color: supporting blues ---------------------------------------- */
-  --color-ocean: #0c4a73;
-  --color-steel: #296c8e;
-  --color-cyan: #62b9d7;
+  /* --- Industrial darks ------------------------------------------------ */
+  --color-ink: #101722; /* deep industrial steel                          */
+  --color-charcoal: #1b222c; /* charcoal steel — elevated dark surfaces   */
+  --color-slate: #2a3340;
 
-  /* --- Color: warm accents -------------------------------------------- */
-  --color-copper: #c66a2c;
-  --color-amber: #f7a323;
-  --color-gold: #e8c768;
+  /* --- Atmospheric blues (from the backdrop's left key light) ---------- */
+  --color-ocean: #24407a;
+  --color-steel: #3b5b8f;
+  --color-cyan: #a9bbd6; /* steel-blue — labels on dark (≥ 7:1 on ink)   */
 
-  /* --- Color: functional ---------------------------------------------- */
+  /* --- Warm metal accents --------------------------------------------- */
+  --color-copper: #956b4d; /* weathered copper                            */
+  --color-copper-light: #c99a72; /* copper text/rules on dark             */
+  --color-amber: #ff8a3d; /* orange for text + focus on dark (≥ 5:1)      */
+  --color-gold: #d9a56f;
+
+  /* --- Functional ------------------------------------------------------ */
   --color-success: #4faf5a;
   --color-warning: #f0b429;
   --color-error: #d64545;
-  --color-info: #4a90e2;
+  --color-info: #4a78c2;
 
-  /* --- Typography ------------------------------------------------------ */
+/* --- Typography ------------------------------------------------------ */
+  /* Archivo is the approved backdrop typeface (tagline set in Archivo
+     Regular, tracked). Display uses its width axis, semi-condensed. */
   --font-display: var(--font-archivo), "Archivo", "Helvetica Neue", Arial,
     sans-serif;
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
@@ -54,20 +63,20 @@
   --text-eyebrow--font-weight: 700;
 
   /* --- Radius ----------------------------------------------------------- */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
-  --radius-2xl: 20px;
+  /* Machined edges: near-square corners, no pills. */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
 
   /* --- Shadow ----------------------------------------------------------- */
-  --shadow-plate: 0 1px 0 0 rgb(3 38 65 / 0.06),
-    0 2px 6px -1px rgb(3 38 65 / 0.08);
-  --shadow-raised: 0 2px 4px -2px rgb(3 38 65 / 0.12),
-    0 12px 28px -10px rgb(3 38 65 / 0.22);
-  --shadow-float: 0 4px 8px -4px rgb(11 13 16 / 0.28),
-    0 24px 56px -20px rgb(11 13 16 / 0.45);
+  --shadow-plate: 0 1px 0 0 rgb(16 23 34 / 0.05);
+  --shadow-raised: 0 2px 4px -2px rgb(16 23 34 / 0.14),
+    0 18px 36px -18px rgb(16 23 34 / 0.34);
+  --shadow-float: 0 4px 8px -4px rgb(6 9 15 / 0.35),
+    0 28px 60px -24px rgb(6 9 15 / 0.6);
 
   /* --- Container widths -------------------------------------------------- */
   --container-shell: 88rem;
@@ -88,7 +97,7 @@
   *,
   *::before,
   *::after {
-    border-color: color-mix(in oklab, #032641 12%, transparent);
+    border-color: color-mix(in oklab, #1e3263 13%, transparent);
   }
 
   html {
@@ -112,7 +121,8 @@
   h5 {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.022em;
+    font-stretch: 88%;
+    letter-spacing: -0.012em;
     text-wrap: balance;
     line-height: 1.08;
   }
@@ -175,26 +185,69 @@
 @utility grid-rule {
   background-image: linear-gradient(
       to right,
-      color-mix(in oklab, #62b9d7 9%, transparent) 1px,
+      rgb(255 255 255 / 0.035) 1px,
       transparent 1px
     ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, #62b9d7 9%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 72px 72px;
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
 /* Subtle machined-steel texture for dark panels. */
+/* Brushed steel: fine horizontal grain plus a soft sheen. */
 @utility texture-steel {
-  background-image: repeating-linear-gradient(
-    115deg,
-    rgb(255 255 255 / 0.02) 0px,
-    rgb(255 255 255 / 0.02) 1px,
-    transparent 1px,
-    transparent 5px
-  );
+  background-image: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.025) 45%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.018) 0px,
+      rgb(255 255 255 / 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Atmospheric backdrop plate — navy-left / copper-right key light. */
+@utility surface-atmos {
+  background-color: var(--color-ink);
+  background-image: linear-gradient(
+      180deg,
+      rgb(16 23 34 / 0.25) 0%,
+      rgb(16 23 34 / 0.55) 70%,
+      var(--color-ink) 100%
+    ),
+    url("/scenes/atmos-sky.webp");
+  background-size: cover;
+  background-position: center top;
+}
+
+/* Reflective steel floor — for product plates and inventory moments. */
+@utility surface-floor {
+  background-color: var(--color-ink);
+  background-image: linear-gradient(
+      180deg,
+      var(--color-ink) 0%,
+      rgb(16 23 34 / 0.35) 40%,
+      rgb(16 23 34 / 0.6) 100%
+    ),
+    url("/scenes/atmos-steel.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Product display plate: dark steel, warm key from the right, floor glow. */
+@utility plate-product {
+  background-color: #141c29;
+  background-image: radial-gradient(
+      120% 60% at 50% 100%,
+      rgb(255 97 0 / 0.13),
+      transparent 60%
+    ),
+    radial-gradient(90% 70% at 15% 0%, rgb(59 91 143 / 0.38), transparent 65%),
+    linear-gradient(180deg, #172133 0%, #0f1520 100%);
 }
 
 @utility tabular {
@@ -206,34 +259,50 @@
    ========================================================================== */
 
 @layer components {
+  /* Labels echo the backdrop tagline: Archivo, wide tracking. */
   .eyebrow {
     font-family: var(--font-display);
     font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     line-height: 1.2;
   }
 
+  /* Engineered display: semi-condensed Archivo, tight leading. */
   .display-1 {
-    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
-    line-height: 0.96;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.75rem, 7vw, 5.75rem);
+    line-height: 0.93;
+    letter-spacing: -0.02em;
     font-weight: 800;
+    font-stretch: 78%;
   }
 
   .display-2 {
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
     font-weight: 800;
+    font-stretch: 80%;
   }
 
   .display-3 {
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.625rem, 2.8vw, 2.375rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
     font-weight: 700;
+    font-stretch: 84%;
+  }
+
+  /* Technical index numbers / spec figures. */
+  .figure-num {
+    font-family: var(--font-display);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
   }
 
   /* Skip link: hidden until focused. */
@@ -302,14 +371,14 @@
 /* Scoped scrollbar styling for the AI console. */
 .console-scroll {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, #62b9d7 35%, transparent) transparent;
+  scrollbar-color: color-mix(in oklab, #a9bbd6 35%, transparent) transparent;
 }
 .console-scroll::-webkit-scrollbar {
   width: 8px;
 }
 .console-scroll::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, #62b9d7 30%, transparent);
-  border-radius: 999px;
+  background: color-mix(in oklab, #a9bbd6 30%, transparent);
+  border-radius: 2px;
 }
 
 /* Spec fields read better without native number spinners. */

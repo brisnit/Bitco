@@ -479,9 +479,9 @@ export function BitFigure({
       className={cn("h-full w-full", className)}
       style={
         {
-          "--fig-line": dark ? "#62b9d7" : "#032641",
-          "--fig-accent": dark ? "#f7a323" : "#ff6100",
-          "--fig-fill": dark ? "#0c4a73" : "#ddd4c2",
+          "--fig-line": dark ? "#a9bbd6" : "#1e3263",
+          "--fig-accent": dark ? "#ff8a3d" : "#ff6100",
+          "--fig-fill": dark ? "#3b5b8f" : "#d3d2cc",
         } as React.CSSProperties
       }
     >

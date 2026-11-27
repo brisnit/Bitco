@@ -20,7 +20,7 @@ export function SteelBackdrop({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0", className)}>
       <div className="absolute inset-0 texture-steel" />
-      <div className="absolute inset-0 bg-[radial-gradient(1100px_520px_at_20%_-10%,rgba(41,108,142,0.35),transparent_62%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(1100px_520px_at_20%_-10%,rgba(59,91,143,0.35),transparent_62%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(760px_420px_at_92%_18%,rgba(255,97,0,0.13),transparent_60%)]" />
     </div>
   );
@@ -44,13 +44,13 @@ export function HeroComposition({ className }: { className?: string }) {
     >
       <defs>
         <radialGradient id="hero-glow" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="#296c8e" stopOpacity="0.4" />
-          <stop offset="70%" stopColor="#0c4a73" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#032641" stopOpacity="0" />
+          <stop offset="0%" stopColor="#3b5b8f" stopOpacity="0.4" />
+          <stop offset="70%" stopColor="#24407a" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#101722" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hero-steel" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#296c8e" stopOpacity="0.28" />
-          <stop offset="55%" stopColor="#0c4a73" stopOpacity="0.16" />
+          <stop offset="0%" stopColor="#3b5b8f" stopOpacity="0.28" />
+          <stop offset="55%" stopColor="#24407a" stopOpacity="0.16" />
           <stop offset="100%" stopColor="#062338" stopOpacity="0.3" />
         </linearGradient>
       </defs>
@@ -63,7 +63,7 @@ export function HeroComposition({ className }: { className?: string }) {
         cy={C}
         r={252}
         fill="none"
-        stroke="#62b9d7"
+        stroke="#a9bbd6"
         strokeOpacity="0.2"
         strokeWidth="1"
       />
@@ -72,7 +72,7 @@ export function HeroComposition({ className }: { className?: string }) {
         cy={C}
         r={236}
         fill="url(#hero-steel)"
-        stroke="#62b9d7"
+        stroke="#a9bbd6"
         strokeOpacity="0.45"
         strokeWidth="2"
       />
@@ -87,7 +87,7 @@ export function HeroComposition({ className }: { className?: string }) {
             y1={r(C + Math.sin(a) * r1)}
             x2={r(C + Math.cos(a) * 252)}
             y2={r(C + Math.sin(a) * 252)}
-            stroke={major ? "#f7a323" : "#62b9d7"}
+            stroke={major ? "#ff8a3d" : "#a9bbd6"}
             strokeOpacity={major ? 0.75 : 0.32}
             strokeWidth={major ? 1.75 : 1}
           />
@@ -105,9 +105,9 @@ export function HeroComposition({ className }: { className?: string }) {
               cx={cx}
               cy={cy}
               r={98}
-              fill="#0c4a73"
+              fill="#24407a"
               fillOpacity="0.3"
-              stroke="#62b9d7"
+              stroke="#a9bbd6"
               strokeOpacity="0.6"
               strokeWidth="2"
             />
@@ -116,7 +116,7 @@ export function HeroComposition({ className }: { className?: string }) {
               cy={cy}
               r={70}
               fill="none"
-              stroke="#62b9d7"
+              stroke="#a9bbd6"
               strokeOpacity="0.32"
               strokeWidth="1.25"
             />
@@ -125,7 +125,7 @@ export function HeroComposition({ className }: { className?: string }) {
               cy={cy}
               r={40}
               fill="none"
-              stroke="#62b9d7"
+              stroke="#a9bbd6"
               strokeOpacity="0.28"
               strokeWidth="1.25"
             />
@@ -133,9 +133,9 @@ export function HeroComposition({ className }: { className?: string }) {
               cx={cx}
               cy={cy}
               r={14}
-              fill="#f7a323"
+              fill="#ff8a3d"
               fillOpacity="0.22"
-              stroke="#f7a323"
+              stroke="#ff8a3d"
               strokeOpacity="0.8"
               strokeWidth="1.5"
             />
@@ -149,7 +149,7 @@ export function HeroComposition({ className }: { className?: string }) {
                   y1={r(cy + Math.sin(ta) * 80)}
                   x2={r(cx + Math.cos(ta) * 98)}
                   y2={r(cy + Math.sin(ta) * 98)}
-                  stroke={accent ? "#f7a323" : "#62b9d7"}
+                  stroke={accent ? "#ff8a3d" : "#a9bbd6"}
                   strokeOpacity={accent ? 0.85 : 0.5}
                   strokeWidth={accent ? 2.5 : 1.75}
                   strokeLinecap="round"
@@ -164,7 +164,7 @@ export function HeroComposition({ className }: { className?: string }) {
         cx={C}
         cy={C}
         r={26}
-        fill="#032641"
+        fill="#101722"
         stroke="#ff6100"
         strokeOpacity="0.9"
         strokeWidth="2.5"

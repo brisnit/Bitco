@@ -128,7 +128,7 @@ export default function AboutPage() {
                   Request a quote
                 </ButtonLink>
               </div>
-              <p className="mt-4 text-[0.75rem] leading-relaxed text-navy/65">
+              <p className="mt-4 text-[0.75rem] leading-relaxed text-navy/72">
                 Business hours are not published on this prototype. Bitco should
                 confirm hours, service area and any certifications before
                 launch.
@@ -150,7 +150,7 @@ export default function AboutPage() {
                 key={p.title}
                 className="flex flex-col gap-3 border-t-2 border-orange bg-white p-7 shadow-plate"
               >
-                <span aria-hidden className="font-display text-2xl font-extrabold text-navy/50">
+                <span aria-hidden className="font-display text-2xl font-extrabold text-navy/72">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-xl">{p.title}</h3>

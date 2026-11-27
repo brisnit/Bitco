@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 
 const controlBase = [
   "w-full rounded-sm border-2 bg-white px-3.5 text-navy",
-  "border-navy/18 placeholder:text-navy/62",
+  "border-navy/18 placeholder:text-navy/72",
   "transition-colors duration-150",
   "hover:border-navy/32 focus:border-orange focus:outline-none",
   "focus-visible:outline-3 focus-visible:outline-orange focus-visible:outline-offset-2",
-  "disabled:bg-navy/[0.04] disabled:text-navy/65",
+  "disabled:bg-navy/[0.04] disabled:text-navy/72",
 ].join(" ");
 
 export interface FieldProps {
@@ -54,13 +54,13 @@ export function Field({
             *
           </span>
         ) : (
-          <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/65">
+          <span className="ml-1.5 font-sans text-[0.6875rem] font-medium normal-case tracking-normal text-navy/72">
             optional
           </span>
         )}
       </label>
       {hint ? (
-        <p id={hintId} className="text-[0.8125rem] leading-snug text-navy/65">
+        <p id={hintId} className="text-[0.8125rem] leading-snug text-navy/72">
           {hint}
         </p>
       ) : null}
@@ -140,7 +140,7 @@ export function Select({
       </select>
       <ChevronDown
         aria-hidden
-        className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/65"
+        className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/72"
       />
     </div>
   );

@@ -87,7 +87,7 @@ export default function FindYourBitPage() {
 
 function ConsoleFallback() {
   return (
-    <div className="on-dark bg-navy py-16 text-warm-white">
+    <div className="on-dark bg-ink py-16 text-warm-white">
       <Container>
         <p className="eyebrow text-cyan">Bitco AI</p>
         <h1 className="display-3 mt-2 text-warm-white">

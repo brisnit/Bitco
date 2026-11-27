@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type Surface = "warm" | "cream" | "navy" | "ink" | "white";
+type Surface = "warm" | "cream" | "navy" | "ink" | "white" | "steel" | "atmos";
 
 const surfaceClasses: Record<Surface, string> = {
   warm: "bg-warm-white text-navy",
@@ -9,6 +9,15 @@ const surfaceClasses: Record<Surface, string> = {
   white: "bg-white text-navy",
   navy: "bg-navy text-warm-white on-dark",
   ink: "bg-ink text-warm-white on-dark",
+  steel: "bg-charcoal text-warm-white on-dark",
+  atmos: "surface-atmos text-warm-white on-dark",
+};
+
+/** Material layers for dark surfaces — brushed grain plus directional light. */
+const surfaceDecor: Partial<Record<Surface, string>> = {
+  navy: "bg-[radial-gradient(1000px_520px_at_0%_0%,rgba(59,91,143,0.45),transparent_60%),radial-gradient(900px_500px_at_100%_100%,rgba(16,23,34,0.6),transparent_60%)]",
+  ink: "bg-[radial-gradient(900px_480px_at_100%_0%,rgba(149,107,77,0.14),transparent_60%),radial-gradient(900px_480px_at_0%_100%,rgba(36,64,122,0.22),transparent_60%)]",
+  steel: "bg-[radial-gradient(1000px_500px_at_15%_0%,rgba(59,91,143,0.22),transparent_60%)]",
 };
 
 export function Section({
@@ -17,15 +26,22 @@ export function Section({
   children,
   ...props
 }: React.HTMLAttributes<HTMLElement> & { surface?: Surface }) {
+  const decor = surfaceDecor[surface];
   return (
     <section
       className={cn(
-        "py-16 md:py-24",
+        "relative isolate py-18 md:py-28",
         surfaceClasses[surface],
         className,
       )}
       {...props}
     >
+      {decor ? (
+        <>
+          <div aria-hidden className="absolute inset-0 -z-10 texture-steel" />
+          <div aria-hidden className={cn("absolute inset-0 -z-10", decor)} />
+        </>
+      ) : null}
       {children}
     </section>
   );
@@ -52,19 +68,13 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "eyebrow flex items-center gap-2.5",
-        onDark ? "text-cyan" : "text-orange-700",
+        "eyebrow flex items-center gap-3",
+        onDark ? "text-cyan" : "text-navy/72",
         className,
       )}
       {...props}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "inline-block h-px w-6",
-          onDark ? "bg-cyan/60" : "bg-orange/60",
-        )}
-      />
+      <span aria-hidden className="inline-block h-0.5 w-7 bg-orange" />
       {children}
     </p>
   );
@@ -92,7 +102,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-5",
+        "flex flex-col gap-6",
         align === "center" && "items-center text-center",
         actions && "md:flex-row md:items-end md:justify-between md:gap-10",
         className,
@@ -100,7 +110,7 @@ export function SectionHeading({
     >
       <div
         className={cn(
-          "flex flex-col gap-4",
+          "flex flex-col gap-5",
           align === "center" ? "max-w-3xl items-center" : "max-w-3xl",
         )}
       >
@@ -111,7 +121,7 @@ export function SectionHeading({
         {lede ? (
           <p
             className={cn(
-              "text-lg leading-relaxed",
+              "max-w-2xl text-lg leading-relaxed",
               onDark ? "text-warm-white/75" : "text-navy/75",
             )}
           >

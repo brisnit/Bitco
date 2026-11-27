@@ -60,8 +60,8 @@ export default async function ProductsPage() {
             lede="Each family page carries the specifications that drive selection and the questions a specialist will ask."
           />
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {families.map((family) => (
-              <FamilyCard key={family.slug} family={family} />
+            {families.map((family, i) => (
+              <FamilyCard key={family.slug} family={family} index={i} />
             ))}
           </div>
         </Container>

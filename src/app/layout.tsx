@@ -12,11 +12,13 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
+// Archivo is the approved backdrop typeface. The width axis gives the
+// semi-condensed engineered display cut without a second family.
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
-  weight: ["600", "700", "800"],
+  axes: ["wdth"],
 });
 
 const inter = Inter({
@@ -35,7 +37,7 @@ const robotoMono = Roboto_Mono({
 export const metadata = defaultMetadata;
 
 export const viewport = {
-  themeColor: "#032641",
+  themeColor: "#101722",
   width: "device-width",
   initialScale: 1,
 };

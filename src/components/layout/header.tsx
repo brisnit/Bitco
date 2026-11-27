@@ -69,11 +69,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50">
       {/* Utility bar */}
-      <div className="hidden bg-ink text-warm-white/78 lg:block on-dark">
+      <div className="hidden border-b border-white/[0.06] bg-[#0b1119] text-warm-white/72 lg:block on-dark">
         <div className="container-shell flex h-10 items-center justify-between text-[0.8125rem]">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-2">
-              <MapPin aria-hidden className="h-3.5 w-3.5 text-cyan" />
+              <MapPin aria-hidden className="h-3.5 w-3.5 text-orange" />
               {site.address.city}, {site.address.regionName}
             </span>
             <PhoneLink
@@ -88,7 +88,7 @@ export function Header() {
           <Link
             href="/quote?urgent=1"
             onClick={() => track("urgent_request_selected", { location: "utility-bar" })}
-            className="flex items-center gap-2 font-display text-[0.75rem] font-bold uppercase tracking-[0.1em] text-amber transition-colors hover:text-orange"
+            className="flex items-center gap-2 font-display text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-amber transition-colors hover:text-white"
           >
             <Siren aria-hidden className="h-3.5 w-3.5" />
             Urgent tool request
@@ -99,15 +99,15 @@ export function Header() {
       {/* Main bar */}
       <div
         className={cn(
-          "border-b bg-warm-white/95 backdrop-blur-md transition-shadow duration-200",
-          scrolled ? "border-navy/12 shadow-plate" : "border-transparent",
+          "on-dark border-b bg-ink/95 backdrop-blur-md transition-shadow duration-200",
+          scrolled ? "border-white/10 shadow-float" : "border-white/[0.06]",
         )}
       >
         <div
           ref={navRef}
-          className="container-shell flex h-18 items-center justify-between gap-6 lg:h-20"
+          className="container-shell flex h-18 items-center justify-between gap-6 lg:h-22"
         >
-          <LogoLockup variant="dark" />
+          <LogoLockup variant="light" size={50} compact />
 
           <nav
             aria-label="Primary"
@@ -121,10 +121,11 @@ export function Header() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "rounded-sm px-3 py-2 font-display text-sm font-bold transition-colors",
+                      "relative px-3 py-2 font-display text-sm font-semibold tracking-[0.01em] transition-colors",
+                      "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-orange after:transition-transform after:duration-200",
                       active
-                        ? "text-orange-700"
-                        : "text-navy/80 hover:text-navy",
+                        ? "text-white after:scale-x-100"
+                        : "text-warm-white/72 after:scale-x-0 hover:text-white hover:after:scale-x-100",
                     )}
                     aria-current={active ? "page" : undefined}
                   >
@@ -141,8 +142,8 @@ export function Header() {
                     aria-controls={`menu-${item.label}`}
                     onClick={() => setOpenMenu(open ? null : item.label)}
                     className={cn(
-                      "flex items-center gap-1 rounded-sm px-3 py-2 font-display text-sm font-bold transition-colors",
-                      active ? "text-orange-700" : "text-navy/80 hover:text-navy",
+                      "flex items-center gap-1 px-3 py-2 font-display text-sm font-semibold tracking-[0.01em] transition-colors",
+                      active || open ? "text-white" : "text-warm-white/72 hover:text-white",
                     )}
                   >
                     {item.label}
@@ -157,10 +158,10 @@ export function Header() {
                   {open ? (
                     <div
                       id={`menu-${item.label}`}
-                      className="absolute left-0 top-full z-50 mt-2 w-84 rounded-md border border-navy/12 bg-white p-2 shadow-float"
+                      className="absolute left-0 top-full z-50 mt-3 w-88 border border-white/10 border-t-2 border-t-orange bg-charcoal p-2 shadow-float"
                     >
                       {item.description ? (
-                        <p className="px-3 pb-2 pt-1.5 text-[0.8125rem] leading-snug text-navy/65">
+                        <p className="px-3 pb-2 pt-1.5 text-[0.8125rem] leading-snug text-warm-white/62">
                           {item.description}
                         </p>
                       ) : null}
@@ -169,13 +170,13 @@ export function Header() {
                           <li key={child.href}>
                             <Link
                               href={child.href}
-                              className="flex flex-col gap-0.5 rounded-sm px-3 py-2.5 transition-colors hover:bg-navy/[0.05]"
+                              className="flex flex-col gap-0.5 border-l-2 border-transparent px-3 py-2.5 transition-colors hover:border-orange hover:bg-white/[0.04]"
                             >
-                              <span className="font-display text-sm font-bold text-navy">
+                              <span className="font-display text-sm font-semibold text-white">
                                 {child.label}
                               </span>
                               {child.description ? (
-                                <span className="text-[0.8125rem] leading-snug text-navy/65">
+                                <span className="text-[0.8125rem] leading-snug text-warm-white/60">
                                   {child.description}
                                 </span>
                               ) : null}
@@ -193,7 +194,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <ButtonLink
               href="/quote"
-              variant="outline"
+              variant="outline-light"
               size="md"
               className="hidden xl:inline-flex"
             >
@@ -217,7 +218,7 @@ export function Header() {
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="flex h-12 w-12 items-center justify-center rounded-sm border-2 border-navy/18 text-navy lg:hidden"
+              className="flex h-12 w-12 items-center justify-center rounded-sm border border-white/25 text-warm-white lg:hidden"
             >
               <Menu aria-hidden className="h-6 w-6" />
               <span className="sr-only">Open menu</span>
@@ -262,14 +263,14 @@ function MobileNav({
       <div
         ref={panelRef}
         id="mobile-nav"
-        className="on-dark absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-navy text-warm-white shadow-float"
+        className="on-dark absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-ink text-warm-white shadow-float"
       >
         <div className="flex h-18 shrink-0 items-center justify-between border-b border-white/10 px-5">
-          <LogoLockup variant="light" showTagline={false} size={36} />
+          <LogoLockup variant="light" size={40} />
           <button
             type="button"
             onClick={onClose}
-            className="flex h-12 w-12 items-center justify-center rounded-sm border-2 border-white/20"
+            className="flex h-12 w-12 items-center justify-center rounded-sm border border-white/25"
           >
             <X aria-hidden className="h-6 w-6" />
             <span className="sr-only">Close menu</span>
@@ -309,7 +310,7 @@ function MobileNav({
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className="flex items-center justify-between py-4 font-display text-lg font-bold"
+                    className="flex items-center justify-between py-4 font-display text-xl font-bold [font-stretch:85%]"
                   >
                     {item.label}
                   </Link>
@@ -333,7 +334,7 @@ function MobileNav({
             </ul>
           </nav>
 
-          <div className="mt-8 flex flex-col gap-3 rounded-md border border-white/12 bg-white/[0.04] p-5">
+          <div className="mt-8 flex flex-col gap-3 border-t-2 border-orange bg-charcoal p-5">
             <p className="eyebrow text-cyan">Talk to a person</p>
             <PhoneLink
               location="mobile-nav"

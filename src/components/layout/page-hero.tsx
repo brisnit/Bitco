@@ -1,7 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
-import { GridBackdrop } from "@/components/art/backdrop";
 import { Container } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
@@ -31,18 +30,17 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "on-dark relative overflow-hidden bg-navy text-warm-white",
+        "on-dark relative overflow-hidden border-b-2 border-orange surface-atmos text-warm-white",
         className,
       )}
     >
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(160deg,#032641_0%,#0a1c2b_58%,#0b0d10_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,23,34,0.92)_0%,rgba(16,23,34,0.7)_45%,rgba(16,23,34,0.25)_100%)]"
       />
-      <GridBackdrop className="opacity-45" />
       <div aria-hidden className="absolute inset-0 texture-steel" />
 
-      <Container className="relative py-12 md:py-16">
+      <Container className="relative py-14 md:py-20">
         {crumbs.length ? (
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-[0.8125rem] text-warm-white/62">
@@ -77,12 +75,12 @@ export function PageHero({
         >
           <div className="max-w-3xl">
             {eyebrow ? (
-              <p className="eyebrow flex items-center gap-2.5 text-cyan">
-                <span aria-hidden className="inline-block h-px w-8 bg-cyan/60" />
+              <p className="eyebrow flex items-center gap-3 text-cyan">
+                <span aria-hidden className="inline-block h-0.5 w-7 bg-orange" />
                 {eyebrow}
               </p>
             ) : null}
-            <h1 className="display-2 mt-4 text-warm-white">{title}</h1>
+            <h1 className="display-2 mt-5 text-white">{title}</h1>
             {lede ? (
               <div className="mt-4 text-lg leading-relaxed text-warm-white/75">
                 {lede}

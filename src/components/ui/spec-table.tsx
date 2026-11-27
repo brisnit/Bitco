@@ -56,7 +56,7 @@ export function SpecTable({
               className={cn(
                 "w-2/5 pr-4 align-top font-display text-[0.8125rem] font-bold uppercase tracking-[0.06em]",
                 dense ? "py-2" : "py-3",
-                onDark ? "text-warm-white/62" : "text-navy/65",
+                onDark ? "text-warm-white/62" : "text-navy/72",
               )}
             >
               {row.label}

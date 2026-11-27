@@ -123,7 +123,7 @@ export function localBusinessJsonLd() {
     "@type": "LocalBusiness",
     "@id": `${site.url}/#localbusiness`,
     name: site.legalName,
-    image: `${site.url}/brand/bitco-mark-dark.png`,
+    image: `${site.url}/brand/bitco-logo-dark.png`,
     url: site.url,
     telephone: site.phone,
     // See organizationJsonLd — email omitted for the same reason.

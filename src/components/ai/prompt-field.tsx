@@ -163,7 +163,7 @@ export function AiPromptField({
             "min-h-14 w-full resize-none bg-transparent px-2 py-2 text-base leading-relaxed outline-none",
             onDark
               ? "text-warm-white placeholder:text-warm-white/55"
-              : "text-navy placeholder:text-navy/62",
+              : "text-navy placeholder:text-navy/72",
           )}
         />
 

@@ -33,7 +33,7 @@ export default function QuotePage() {
         <Container>
           <React.Suspense
             fallback={
-              <p className="text-navy/70">Loading the request form…</p>
+              <p className="text-navy/72">Loading the request form…</p>
             }
           >
             <QuoteForm />

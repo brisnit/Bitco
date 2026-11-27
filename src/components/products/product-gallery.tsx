@@ -1,85 +1,114 @@
 "use client";
 
+import Image from "next/image";
 import * as React from "react";
 import { BitFigure } from "@/components/art/bit-figure";
+import { ProductPlate } from "@/components/art/product-plate";
+import { REPRESENTATIVE_CAPTION, type ProductPhoto } from "@/lib/media";
 import type { FamilyArtKey } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /**
  * Product gallery.
  *
- * Renders schematic views rather than photography — the prototype ships no
- * licensed product images. Swap the panel contents for `next/image` once
- * Bitco supplies macro photography; the tab structure can stay.
+ * Approved BITCO product photography leads where it exists for the family
+ * (see `lib/media.ts`), followed by technical schematic views. Photography
+ * is family-representative and captioned as such.
  */
+type View =
+  | { key: string; label: string; kind: "photo"; photo: ProductPhoto }
+  | { key: string; label: string; kind: "schematic"; seed: number };
+
 export function ProductGallery({
   art,
   seed,
   name,
+  photos = [],
 }: {
   art: FamilyArtKey;
   seed: number;
   name: string;
+  photos?: ProductPhoto[];
 }) {
-  const views = React.useMemo(
+  const views = React.useMemo<View[]>(
     () => [
-      { key: "face", label: "Cutting face", seed },
-      { key: "gauge", label: "Gauge detail", seed: seed + 3 },
-      { key: "profile", label: "Body profile", seed: seed + 7 },
+      ...photos.map((photo, i) => ({
+        key: `photo-${i}`,
+        label: photos.length > 1 ? `Photograph ${i + 1}` : "Photograph",
+        kind: "photo" as const,
+        photo,
+      })),
+      { key: "face", label: "Cutting face", kind: "schematic", seed },
+      { key: "gauge", label: "Gauge detail", kind: "schematic", seed: seed + 3 },
+      { key: "profile", label: "Body profile", kind: "schematic", seed: seed + 7 },
     ],
-    [seed],
+    [photos, seed],
   );
   const [active, setActive] = React.useState(0);
+  const view = views[active];
+  const hasPhoto = photos.length > 0;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-square overflow-hidden rounded-md border border-navy/12 bg-navy">
-        <div aria-hidden className="absolute inset-0 texture-steel" />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(600px_320px_at_30%_0%,rgba(41,108,142,0.45),transparent_66%)]"
-        />
-        <div className="absolute inset-0 p-10 md:p-14">
-          <BitFigure
-            kind={art}
-            seed={views[active].seed}
-            tone="dark"
-            title={`${name} — ${views[active].label} schematic`}
-          />
-        </div>
-        <p className="absolute bottom-3 left-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-cyan/70">
-          Schematic · {views[active].label}
+      <ProductPlate
+        art={art}
+        seed={view.kind === "schematic" ? view.seed : seed}
+        photo={view.kind === "photo" ? view.photo : undefined}
+        title={`${name} — ${view.label} schematic`}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        preload
+        className="aspect-square border border-navy/12"
+        inset={view.kind === "photo" ? "px-12 pb-12 pt-14 md:px-16" : "p-12 md:p-16"}
+      >
+        <p className="absolute bottom-3 left-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-cyan/80">
+          {view.kind === "photo"
+            ? `Representative ${view.label.toLowerCase()}`
+            : `Schematic · ${view.label}`}
         </p>
-      </div>
+      </ProductPlate>
 
       <div
         role="tablist"
         aria-label="Product views"
-        className="grid grid-cols-3 gap-2"
+        className={cn(
+          "grid gap-2",
+          views.length > 4 ? "grid-cols-5" : views.length === 4 ? "grid-cols-4" : "grid-cols-3",
+        )}
       >
-        {views.map((view, i) => (
+        {views.map((v, i) => (
           <button
-            key={view.key}
+            key={v.key}
             role="tab"
             type="button"
             aria-selected={active === i}
             onClick={() => setActive(i)}
             className={cn(
-              "relative aspect-4/3 overflow-hidden rounded-sm border-2 bg-navy p-3 transition-colors",
-              active === i
-                ? "border-orange"
-                : "border-navy/12 hover:border-navy/35",
+              "relative aspect-4/3 overflow-hidden border-2 plate-product p-2.5 transition-colors",
+              active === i ? "border-orange" : "border-transparent hover:border-navy/35",
             )}
           >
-            <BitFigure kind={art} seed={view.seed} tone="dark" />
-            <span className="sr-only">{view.label}</span>
+            {v.kind === "photo" ? (
+              <span className="relative block h-full w-full">
+                <Image
+                  src={v.photo.src}
+                  alt=""
+                  fill
+                  sizes="120px"
+                  className="object-contain"
+                />
+              </span>
+            ) : (
+              <BitFigure kind={art} seed={v.seed} tone="dark" />
+            )}
+            <span className="sr-only">{v.label}</span>
           </button>
         ))}
       </div>
 
-      <p className="text-[0.75rem] leading-relaxed text-navy/65">
-        Technical illustration, not product photography. Actual tooling
-        appearance varies by manufacturer, size and condition.
+      <p className="text-[0.75rem] leading-relaxed text-navy/72">
+        {hasPhoto ? `${REPRESENTATIVE_CAPTION} ` : null}
+        Schematic views are technical illustration, not product photography.
+        Actual tooling appearance varies by manufacturer, size and condition.
       </p>
     </div>
   );

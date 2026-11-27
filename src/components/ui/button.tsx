@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const buttonStyles = cva(
   [
     "inline-flex items-center justify-center gap-2 whitespace-nowrap",
-    "font-display font-bold tracking-tight",
+    "font-display font-bold tracking-[0.01em]",
     "transition-colors duration-150 ease-[var(--ease-industrial)]",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:shrink-0",
@@ -18,11 +18,11 @@ const buttonStyles = cva(
         // 3.0:1 for white, so the brand orange stays at full strength.
         primary:
           "bg-orange text-ink hover:bg-orange-600 hover:text-white active:bg-orange-700 active:text-white shadow-[0_1px_0_0_rgba(0,0,0,0.18)]",
-        navy: "bg-navy text-warm-white hover:bg-deep active:bg-[#021c30]",
+        navy: "bg-navy text-warm-white hover:bg-deep active:bg-ink",
         outline:
-          "border-2 border-navy/25 bg-transparent text-navy hover:border-navy/60 hover:bg-navy/[0.04]",
+          "border border-navy/35 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-warm-white",
         "outline-light":
-          "border-2 border-white/25 bg-white/[0.04] text-warm-white hover:border-white/55 hover:bg-white/10",
+          "border border-white/35 bg-transparent text-warm-white hover:border-white hover:bg-white hover:text-ink",
         ghost: "text-navy hover:bg-navy/[0.06]",
         "ghost-light": "text-warm-white hover:bg-white/10",
         danger: "bg-error text-white hover:bg-[#b93a3a]",

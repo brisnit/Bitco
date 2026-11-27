@@ -29,6 +29,7 @@ import {
   pageMetadata,
   productJsonLd,
 } from "@/lib/seo";
+import { productPhotos } from "@/lib/media";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -127,6 +128,7 @@ export default async function ProductDetailPage({
                 art={product.art}
                 seed={product.artSeed}
                 name={product.name}
+                photos={productPhotos[product.slug]}
               />
             </div>
 
@@ -154,14 +156,14 @@ export default async function ProductDetailPage({
                 <div className="overflow-x-auto rounded-md border border-navy/12 bg-white px-5">
                   <SpecTable rows={specRows} />
                 </div>
-                <p className="mt-3 text-[0.8125rem] leading-relaxed text-navy/65">
+                <p className="mt-3 text-[0.8125rem] leading-relaxed text-navy/72">
                   {product.disclaimer}
                 </p>
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <h3 className="eyebrow mb-3 text-navy/65">
+                  <h3 className="eyebrow mb-3 text-navy/72">
                     Typical applications
                   </h3>
                   <ul className="flex flex-wrap gap-2">
@@ -183,7 +185,7 @@ export default async function ProductDetailPage({
                 </div>
 
                 <div>
-                  <h3 className="eyebrow mb-3 text-navy/65">
+                  <h3 className="eyebrow mb-3 text-navy/72">
                     Compatible services
                   </h3>
                   <ul className="flex flex-wrap gap-2">
@@ -206,8 +208,8 @@ export default async function ProductDetailPage({
               </div>
 
               <div>
-                <h3 className="eyebrow mb-3 text-navy/65">Tags</h3>
-                <p className="text-[0.875rem] text-navy/70">
+                <h3 className="eyebrow mb-3 text-navy/72">Tags</h3>
+                <p className="text-[0.875rem] text-navy/72">
                   {product.tags.join(" · ")}
                 </p>
               </div>
@@ -260,7 +262,7 @@ export default async function ProductDetailPage({
                   <h3 className="font-display text-sm font-bold text-navy">
                     Specification sheet
                   </h3>
-                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-navy/70">
+                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-navy/72">
                     Downloadable data sheets are not part of this prototype.
                     Request one and a specialist will send the current
                     documentation for the exact size and condition.

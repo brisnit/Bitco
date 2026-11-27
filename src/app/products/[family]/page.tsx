@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import * as React from "react";
-import { BitFigure } from "@/components/art/bit-figure";
+import { ProductPlate } from "@/components/art/product-plate";
+import { familyPhoto } from "@/lib/media";
 import { ProductCard } from "@/components/cards/product-card";
 import { PageHero } from "@/components/layout/page-hero";
 import { AnchorButton, ButtonLink } from "@/components/ui/button";
@@ -93,9 +94,15 @@ export default async function FamilyPage({
           </>
         }
         aside={
-          <div className="hidden h-44 w-44 rounded-md border border-white/12 bg-white/[0.04] p-4 lg:block xl:h-52 xl:w-52">
-            <BitFigure kind={family.art} seed={family.name.length} tone="dark" />
-          </div>
+          <ProductPlate
+            photo={familyPhoto[family.slug]}
+            art={family.art}
+            seed={family.name.length}
+            sizes="18rem"
+            preload
+            className="hidden h-64 w-60 border border-white/12 lg:block xl:h-72 xl:w-68"
+            inset={familyPhoto[family.slug] ? "px-8 pb-7 pt-8" : "p-8"}
+          />
         }
       />
 
@@ -185,7 +192,7 @@ export default async function FamilyPage({
                 <h2 className="font-display text-lg font-bold">
                   What decides the selection
                 </h2>
-                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-navy/70">
+                <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-navy/72">
                   Have these ready and a specialist can move immediately.
                 </p>
                 <ul className="mt-4 flex flex-col gap-2">
@@ -287,7 +294,7 @@ export default async function FamilyPage({
                   <span className="text-[0.8125rem] leading-relaxed text-navy/72">
                     {f.summary.split(".")[0]}.
                   </span>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-display text-[0.8125rem] font-bold text-navy/70 group-hover:text-orange-700">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-2 font-display text-[0.8125rem] font-bold text-navy/72 group-hover:text-orange-700">
                     Explore
                     <ArrowRight aria-hidden className="h-3.5 w-3.5" />
                   </span>

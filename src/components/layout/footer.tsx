@@ -1,27 +1,27 @@
 import { MapPin, Siren } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
-import { BitcoMark } from "@/components/art/logo";
+import { BitcoLogo } from "@/components/art/logo";
 import { EmailLink, PhoneLink } from "@/components/layout/contact-links";
 import { footerNav, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-ink text-warm-white">
-      <div className="container-shell py-16 md:py-20">
+    <footer className="on-dark relative overflow-hidden border-t-2 border-orange bg-ink text-warm-white">
+      <div aria-hidden className="absolute inset-0 texture-steel" />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(900px_420px_at_100%_0%,rgba(149,107,77,0.16),transparent_60%),radial-gradient(800px_420px_at_0%_100%,rgba(59,91,143,0.22),transparent_60%)]"
+      />
+      <div className="container-shell relative py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)]">
           {/* Identity + contact */}
           <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3">
-              <BitcoMark variant="light" size={52} />
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-2xl font-extrabold tracking-[-0.03em]">
-                  BITCO
-                </span>
-                <span className="mt-1.5 font-display text-[0.625rem] font-bold uppercase tracking-[0.19em] text-cyan">
-                  Downhole Drilling Solutions
-                </span>
-              </div>
+            <div className="flex flex-col gap-5">
+              <BitcoLogo variant="light" height={76} />
+              <p className="font-display text-[0.75rem] font-normal uppercase leading-[1.7] tracking-[0.33em] text-warm-white/80">
+                Downhole Drilling Solutions
+              </p>
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-warm-white/68">
@@ -30,7 +30,7 @@ export function Footer() {
 
             <address className="flex flex-col gap-3 not-italic text-sm">
               <span className="flex items-start gap-2.5 text-warm-white/75">
-                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                 <span>
                   {site.legalName}
                   <br />
@@ -52,7 +52,7 @@ export function Footer() {
 
             <Link
               href="/quote?urgent=1"
-              className="inline-flex w-fit items-center gap-2 rounded-sm border-2 border-amber/40 px-4 py-2.5 font-display text-sm font-bold text-amber transition-colors hover:border-amber hover:bg-amber/10"
+              className="inline-flex w-fit items-center gap-2 rounded-sm border border-amber/45 px-4 py-2.5 font-display text-sm font-bold text-amber transition-colors hover:border-orange hover:bg-orange hover:text-ink"
             >
               <Siren aria-hidden className="h-4 w-4" />
               Urgent tool request
@@ -63,7 +63,7 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(footerNav).map(([group, links]) => (
               <nav key={group} aria-label={group}>
-                <h2 className="eyebrow mb-4 text-cyan">{group}</h2>
+                <h2 className="eyebrow mb-5 border-b border-white/10 pb-3 text-cyan">{group}</h2>
                 <ul className="flex flex-col gap-2.5">
                   {links.map((link) => (
                     <li key={link.href}>

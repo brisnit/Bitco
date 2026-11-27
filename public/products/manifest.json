@@ -1,0 +1,32 @@
+{
+  "pdc-bit": {
+    "width": 925,
+    "height": 1415,
+    "source": "PDC3.png"
+  },
+  "hole-opener": {
+    "width": 660,
+    "height": 1498,
+    "source": "HoleOpener3.png"
+  },
+  "tci-tricone": {
+    "width": 1105,
+    "height": 1600,
+    "source": "Button4.png"
+  },
+  "milltooth-tricone": {
+    "width": 1152,
+    "height": 1600,
+    "source": "MillTooth.png"
+  },
+  "bit-breaker": {
+    "width": 1241,
+    "height": 778,
+    "source": "ca80bbbb-9545-49f6-8637-221b377838db.png"
+  },
+  "lifting-bail": {
+    "width": 1600,
+    "height": 555,
+    "source": "Lifter.png"
+  }
+}

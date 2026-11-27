@@ -1,6 +1,10 @@
 import {
+  AlertTriangle,
   ArrowRight,
   Boxes,
+  CheckCircle2,
+  CircleDashed,
+  Info,
   ClipboardList,
   Compass,
   MessageSquareText,
@@ -9,6 +13,7 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
 import {
@@ -104,6 +109,15 @@ const availabilityGlossary: [string, string][] = [
   ],
 ];
 
+/** Same icons as the availability badges, in glossary order. */
+const availabilityIcons = [
+  <CheckCircle2 key="a" className="h-4 w-4" />,
+  <AlertTriangle key="l" className="h-4 w-4" />,
+  <Info key="s" className="h-4 w-4" />,
+  <CircleDashed key="o" className="h-4 w-4" />,
+  <Wrench key="c" className="h-4 w-4" />,
+];
+
 const homeFaq = [
   {
     question: "What information does Bitco need to recommend a drill bit?",
@@ -140,19 +154,26 @@ export default async function HomePage() {
     <>
       <HomeHero />
 
-      {/* Trust and capability strip */}
-      <section className="border-b border-navy/10 bg-cream py-10">
+      {/* Trust and capability — typographic band, not feature cards */}
+      <section className="on-dark relative isolate border-b border-white/10 bg-ink text-warm-white">
+        <div aria-hidden className="absolute inset-0 -z-10 texture-steel" />
         <Container>
-          <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-5">
-            {capabilities.map((item) => (
-              <li key={item.title} className="flex flex-col gap-2.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-sm bg-navy text-amber">
-                  {item.icon}
-                </span>
-                <h2 className="font-display text-[0.9375rem] font-bold leading-tight text-navy">
+          <ul className="grid divide-white/10 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x">
+            {capabilities.map((item, i) => (
+              <li
+                key={item.title}
+                className="flex flex-col gap-3 border-t border-white/10 py-8 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:border-t-0 lg:px-6 lg:py-12 lg:first:pl-0 lg:last:pr-0"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-orange">{item.icon}</span>
+                  <span aria-hidden className="figure-num text-lg text-white/50">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h2 className="font-display text-xl font-bold leading-[1.05] text-white [font-stretch:84%]">
                   {item.title}
                 </h2>
-                <p className="text-[0.8125rem] leading-relaxed text-navy/72">
+                <p className="text-[0.8125rem] leading-relaxed text-warm-white/68">
                   {item.body}
                 </p>
               </li>
@@ -176,9 +197,9 @@ export default async function HomePage() {
             }
           />
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {catalogFamilies.map((family) => (
-              <FamilyCard key={family.slug} family={family} />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {catalogFamilies.map((family, i) => (
+              <FamilyCard key={family.slug} family={family} index={i} />
             ))}
           </div>
 
@@ -191,7 +212,11 @@ export default async function HomePage() {
       </Section>
 
       {/* Applications */}
-      <Section surface="navy">
+      <Section surface="atmos">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(16,23,34,0.35)_0%,rgba(16,23,34,0.85)_55%,#101722_100%)]"
+        />
         <Container>
           <SectionHeading
             onDark
@@ -199,75 +224,107 @@ export default async function HomePage() {
             title="Start with the job, not the part number."
             lede="Different industries describe the same hole in different words. Pick the work you do and the site speaks your vocabulary."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {applications.map((application) => (
-              <ApplicationCard key={application.slug} application={application} />
+              <ApplicationCard
+                key={application.slug}
+                application={application}
+                className="border-0"
+              />
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* Guided recommendation */}
+      {/* Guided recommendation — Bitco AI as the tooling specialist's console */}
       <Section surface="cream">
         <Container>
-          <SectionHeading
-            eyebrow="Guided by Bitco AI"
-            title="Not sure what the bit is called? Start with the job."
-            lede="Four ways in — plus a fifth if you have a photo. All of them end the same way: an organized request a Bitco specialist can act on."
-          />
-          <div className="mt-10">
-            <HomeModePicker />
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-16">
+            <div className="flex flex-col gap-6">
+              <SectionHeading
+                eyebrow="Guided by Bitco AI"
+                title="Not sure what the bit is called? Start with the job."
+                lede="Four ways in — plus a fifth if you have a photo. All of them end the same way: an organized request a Bitco specialist can act on."
+              />
+              <p className="flex max-w-md items-start gap-3 border-l-2 border-orange pl-4 text-sm leading-relaxed text-navy/75">
+                Bitco AI organizes the requirement. Bitco specialists confirm the
+                solution. Recommendations are preliminary and must be confirmed
+                before purchase or field use.
+              </p>
+            </div>
+
+            <div className="on-dark border border-ink bg-ink shadow-float">
+              <div
+                aria-hidden
+                className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-cyan/80"
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="h-2 w-2 bg-orange" />
+                  Bitco AI
+                </span>
+                <span>01 — 05</span>
+              </div>
+              <div className="p-4 md:p-5">
+                <HomeModePicker onDark />
+              </div>
+            </div>
           </div>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-navy/72">
-            Bitco AI organizes the requirement. Bitco specialists confirm the
-            solution. Recommendations are preliminary and must be confirmed
-            before purchase or field use.
-          </p>
         </Container>
       </Section>
 
       {/* Inventory and sourcing */}
-      <Section surface="warm">
+      <Section surface="ink" className="overflow-hidden">
+        <div aria-hidden className="absolute inset-0 -z-10 surface-floor opacity-80" />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#101722_0%,rgba(16,23,34,0.85)_45%,rgba(16,23,34,0.55)_100%)]"
+        />
         <Container>
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="flex flex-col gap-5">
-              <Eyebrow>Inventory and sourcing</Eyebrow>
-              <h2 className="display-2 text-navy">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+            <div className="flex flex-col gap-6">
+              <Eyebrow onDark>Inventory and sourcing</Eyebrow>
+              <h2 className="display-2 text-white">
                 Inventory matters when the rig is waiting.
               </h2>
-              <p className="text-lg leading-relaxed text-navy/75">
+              <p className="text-lg leading-relaxed text-warm-white/78">
                 The right design does not help if it arrives after the rig
                 stops. Bitco combines deep product knowledge with substantial
                 West Coast inventory to help buyers move from requirement to
                 confirmed solution quickly.
               </p>
-              <p className="leading-relaxed text-navy/75">
+              <p className="leading-relaxed text-warm-white/68">
                 Availability is treated as part of the specification here, not
                 an afterthought. Every recommendation carries an availability
                 status — and none of them are presented as a confirmed stock
                 position until a specialist checks it.
               </p>
               <div className="mt-2 flex flex-wrap gap-3">
-                <ButtonLink href="/products" variant="navy" size="lg">
+                <ButtonLink href="/products" variant="primary" size="lg">
                   Browse by size and formation
                 </ButtonLink>
-                <ButtonLink href="/quote" variant="outline" size="lg">
+                <ButtonLink href="/quote" variant="outline-light" size="lg">
                   Request a quote
                 </ButtonLink>
               </div>
             </div>
 
-            <div className="rounded-md border border-navy/12 bg-white p-7 shadow-plate">
-              <h3 className="font-display text-lg font-bold text-navy">
+            <div className="border border-white/12 border-t-2 border-t-orange bg-charcoal/90 p-6 shadow-float backdrop-blur-sm md:p-8">
+              <h3 className="font-display text-xl font-bold text-white [font-stretch:86%]">
                 What an availability status means here
               </h3>
-              <dl className="mt-5 flex flex-col divide-y divide-navy/10">
-                {availabilityGlossary.map(([term, description]) => (
-                  <div key={term} className="flex flex-col gap-1 py-3.5">
-                    <dt className="font-display text-sm font-bold text-navy">
+              <dl className="mt-5 flex flex-col">
+                {availabilityGlossary.map(([term, description], i) => (
+                  <div
+                    key={term}
+                    className="grid grid-cols-[1.75rem_1fr] gap-x-3 gap-y-1 border-t border-white/10 py-4"
+                  >
+                    <span aria-hidden className="row-span-2 pt-0.5 text-amber">
+                      {availabilityIcons[i]}
+                    </span>
+                    <dt className="font-display text-sm font-bold text-white">
                       {term}
                     </dt>
-                    <dd className="text-[0.875rem] leading-relaxed text-navy/72">
+                    <dd className="text-[0.875rem] leading-relaxed text-warm-white/68">
                       {description}
                     </dd>
                   </div>
@@ -279,7 +336,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Services */}
-      <Section surface="cream">
+      <Section surface="warm">
         <Container>
           <SectionHeading
             eyebrow="Services"
@@ -292,12 +349,12 @@ export default async function HomePage() {
               </ButtonLink>
             }
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
-          <Notice kind="verification" className="mt-8">
+          <Notice kind="verification" className="mt-10">
             Offerings marked &ldquo;pending confirmation&rdquo; are placeholder
             content in this prototype and require Bitco approval before they
             appear on a live site.
@@ -305,16 +362,27 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      {/* Custom solutions */}
-      <Section surface="ink">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center">
-            <div className="flex flex-col gap-5">
+      {/* Custom solutions — editorial split with workshop material */}
+      <Section surface="ink" className="py-0 md:py-0">
+        <div className="grid lg:grid-cols-2">
+          <div aria-hidden className="relative min-h-80 overflow-hidden lg:min-h-full">
+            {/* Macro detail of approved Bitco tooling — craftsmanship, not a product claim */}
+            <Image
+              src="/scenes/macro-milltooth.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover object-[50%_30%]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,23,34,0.1)_55%,#101722)] max-lg:bg-[linear-gradient(180deg,rgba(16,23,34,0.1)_55%,#101722)]" />
+          </div>
+          <div className="container-shell py-18 md:py-24 lg:max-w-none lg:py-28 lg:pl-16 xl:pl-20">
+            <div className="flex max-w-xl flex-col gap-6">
               <Eyebrow onDark>Custom tools</Eyebrow>
-              <h2 className="display-2 text-warm-white">
+              <h2 className="display-2 text-white">
                 When the catalog does not fit the job.
               </h2>
-              <p className="text-lg leading-relaxed text-warm-white/75">
+              <p className="text-lg leading-relaxed text-warm-white/78">
                 Odd finished diameters. Legacy connections nobody stocks
                 anymore. Clearance limits that rule out the obvious answer.
                 Formations that chew through what worked last year.
@@ -325,6 +393,27 @@ export default async function HomePage() {
                 against what your rig can actually deliver. You approve a
                 drawing and a lead time before anything is built.
               </p>
+
+              <ul className="mt-2 flex flex-col">
+                {[
+                  "Diameters between the sizes everyone lists",
+                  "Legacy or mismatched connections across a mixed string",
+                  "Restricted access, low headroom, tight clearance",
+                  "One-off remediation and recovery tooling",
+                  "Drive adapters between rig and existing tooling",
+                ].map((item, i) => (
+                  <li
+                    key={item}
+                    className="grid grid-cols-[2.5rem_1fr] items-baseline border-t border-white/10 py-3.5 text-[0.9375rem] text-warm-white/82 last:border-b"
+                  >
+                    <span aria-hidden className="font-mono text-[0.75rem] text-amber">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
               <div className="mt-2 flex flex-wrap gap-3">
                 <ButtonLink href="/custom-tools" variant="primary" size="lg">
                   How custom work runs
@@ -338,50 +427,29 @@ export default async function HomePage() {
                 </ButtonLink>
               </div>
             </div>
-
-            <ul className="flex flex-col gap-3">
-              {[
-                "Diameters between the sizes everyone lists",
-                "Legacy or mismatched connections across a mixed string",
-                "Restricted access, low headroom, tight clearance",
-                "One-off remediation and recovery tooling",
-                "Drive adapters between rig and existing tooling",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 rounded-sm border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[0.9375rem] text-warm-white/80"
-                >
-                  <span aria-hidden className="mt-2.5 h-1 w-4 shrink-0 bg-orange" />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
-        </Container>
+        </div>
       </Section>
 
       {/* How it works */}
-      <Section surface="warm">
+      <Section surface="cream">
         <Container>
           <SectionHeading
             eyebrow="How it works"
             title="Find a likely fit. Confirm it with a specialist."
           />
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {howItWorks.map((step) => (
-              <li
-                key={step.step}
-                className="flex flex-col gap-4 border-t-2 border-orange bg-white p-7 shadow-plate"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-sm bg-navy text-amber">
-                    {step.icon}
-                  </span>
-                  <span aria-hidden className="font-display text-3xl font-extrabold tracking-tight text-navy/50">
+              <li key={step.step} className="flex flex-col gap-4 border-t-2 border-navy pt-6">
+                <div className="flex items-end justify-between">
+                  <span aria-hidden className="figure-num text-6xl text-navy">
                     {step.step}
                   </span>
+                  <span className="flex h-11 w-11 items-center justify-center bg-ink text-amber">
+                    {step.icon}
+                  </span>
                 </div>
-                <h3 className="text-xl">{step.title}</h3>
+                <h3 className="text-2xl [font-stretch:84%]">{step.title}</h3>
                 <p className="leading-relaxed text-navy/75">{step.body}</p>
               </li>
             ))}
@@ -390,7 +458,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Resources */}
-      <Section surface="cream">
+      <Section surface="warm">
         <Container>
           <SectionHeading
             eyebrow="Resources"
@@ -403,7 +471,7 @@ export default async function HomePage() {
               </ButtonLink>
             }
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {resources.slice(0, 6).map((article) => (
               <ResourceCard key={article.slug} article={article} />
             ))}
@@ -412,24 +480,31 @@ export default async function HomePage() {
       </Section>
 
       {/* Final CTA */}
-      <section className="on-dark relative overflow-hidden bg-navy py-20 text-warm-white md:py-28">
-        <div aria-hidden className="absolute inset-0 texture-steel" />
+      <section className="on-dark relative isolate overflow-hidden bg-ink py-20 text-warm-white md:py-32">
+        <Image
+          src="/scenes/hero-tools-wide.webp"
+          alt=""
+          aria-hidden
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover object-[80%_60%] opacity-70"
+        />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(800px_400px_at_25%_20%,rgba(41,108,142,0.4),transparent_60%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#101722_0%,rgba(16,23,34,0.93)_45%,rgba(16,23,34,0.45)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(16,23,34,0.85),#101722)]"
         />
         <Container className="relative">
           <div className="max-w-3xl">
             <Eyebrow onDark>Talk to Bitco</Eyebrow>
-            <h2 className="display-1 mt-5 text-warm-white">
+            <h2 className="display-1 mt-6 text-white">
               Bring us the hole, the formation, or the problem.
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-warm-white/75">
+            <p className="mt-6 text-lg leading-relaxed text-warm-white/78">
               You do not need the part number. You do not need the right
               terminology. Describe the work and we will do the narrowing.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/find-your-bit" variant="primary" size="xl">
                 Ask Bitco AI
                 <ArrowRight aria-hidden className="h-5 w-5" />
@@ -447,14 +522,14 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
 
-            <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-7 text-sm text-warm-white/68 sm:flex-row sm:items-center sm:gap-8">
+            <div className="mt-12 flex flex-col gap-2 border-t border-white/12 pt-7 text-sm text-warm-white/70 sm:flex-row sm:items-center sm:gap-8">
               <PhoneLink
                 location="home-final-cta"
-                className="font-display text-lg font-bold text-warm-white"
+                className="figure-num text-2xl text-white"
               />
               <EmailLink
                 location="home-final-cta"
-                className="transition-colors hover:text-warm-white"
+                className="transition-colors hover:text-white"
               />
               <span>
                 {site.address.street}, {site.address.city}, {site.address.region}{" "}
@@ -462,18 +537,18 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <p className="mt-8 text-[0.8125rem] text-warm-white/55">
+            <p className="mt-8 text-[0.8125rem] text-warm-white/60">
               Prefer to look around first?{" "}
               <Link
                 href="/about"
-                className="underline underline-offset-4 hover:text-warm-white"
+                className="underline underline-offset-4 hover:text-white"
               >
                 About Bitco
               </Link>{" "}
               ·{" "}
               <Link
                 href="/contact"
-                className="underline underline-offset-4 hover:text-warm-white"
+                className="underline underline-offset-4 hover:text-white"
               >
                 Contact
               </Link>

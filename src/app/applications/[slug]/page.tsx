@@ -100,7 +100,7 @@ export default async function ApplicationPage({
                 key={item.title}
                 className="flex flex-col gap-3 border-t-2 border-orange bg-white p-6 shadow-plate"
               >
-                <span aria-hidden className="font-display text-2xl font-extrabold text-navy/50">
+                <span aria-hidden className="font-display text-2xl font-extrabold text-navy/72">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-lg">{item.title}</h3>
@@ -234,7 +234,7 @@ export default async function ApplicationPage({
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[0.875rem] text-navy/70">
+            <p className="mt-4 text-[0.875rem] text-navy/72">
               Looking for something not listed?{" "}
               <Link
                 href="/custom-tools"

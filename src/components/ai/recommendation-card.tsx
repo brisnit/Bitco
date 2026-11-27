@@ -30,7 +30,7 @@ export function RecommendationCard({
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 bg-white/[0.03] p-5">
         <div className="flex min-w-0 items-start gap-4">
           {family ? (
-            <div className="hidden h-16 w-16 shrink-0 rounded-sm bg-navy p-1.5 sm:block">
+            <div className="hidden h-16 w-16 shrink-0 plate-product p-1.5 sm:block">
               <BitFigure kind={family.art} seed={rec.score} tone="dark" />
             </div>
           ) : null}

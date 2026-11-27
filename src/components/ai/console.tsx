@@ -92,12 +92,20 @@ export function AiConsole() {
   const activeMode = conversationModes.find((m) => m.mode === state.mode);
 
   return (
-    <div className="on-dark bg-navy text-warm-white">
+    <div className="on-dark relative isolate border-b-2 border-orange bg-ink text-warm-white">
+      <div aria-hidden className="absolute inset-0 -z-10 surface-atmos opacity-60" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(16,23,34,0.4),#101722_420px)]"
+      />
       <div className="container-shell py-8 md:py-12">
         {/* Console header */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow text-cyan">Bitco AI</p>
+            <p className="eyebrow flex items-center gap-3 text-cyan">
+              <span aria-hidden className="inline-block h-0.5 w-7 bg-orange" />
+              Bitco AI
+            </p>
             <h1 className="display-3 mt-2 text-warm-white">
               {state.started
                 ? (activeMode?.title ?? "Bitco AI")

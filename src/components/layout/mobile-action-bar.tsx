@@ -17,12 +17,12 @@ export function MobileActionBar() {
   if (pathname.startsWith("/find-your-bit")) return null;
 
   return (
-    <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-navy/97 backdrop-blur-md lg:hidden on-dark">
+    <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t-2 border-orange bg-ink/97 backdrop-blur-md lg:hidden on-dark">
       <div className="grid grid-cols-2 gap-2 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
         <a
           href={`tel:${site.phoneRaw}`}
           onClick={() => track("phone_clicked", { location: "mobile-action-bar" })}
-          className="flex h-13 items-center justify-center gap-2 rounded-sm border-2 border-white/25 font-display text-sm font-bold text-warm-white"
+          className="flex h-13 items-center justify-center gap-2 rounded-sm border border-white/30 font-display text-sm font-bold text-warm-white"
         >
           <Phone aria-hidden className="h-5 w-5" />
           Call Bitco

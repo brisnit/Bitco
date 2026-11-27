@@ -158,7 +158,7 @@ export default async function HomePage() {
       <section className="on-dark relative isolate border-b border-white/10 bg-ink text-warm-white">
         <div aria-hidden className="absolute inset-0 -z-10 texture-steel" />
         <Container>
-          <ul className="grid divide-white/10 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x">
+          <ul data-reveal-stagger="4" className="grid divide-white/10 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x">
             {capabilities.map((item, i) => (
               <li
                 key={item.title}
@@ -197,7 +197,7 @@ export default async function HomePage() {
             }
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {catalogFamilies.map((family, i) => (
               <FamilyCard key={family.slug} family={family} index={i} />
             ))}
@@ -224,7 +224,7 @@ export default async function HomePage() {
             title="Start with the job, not the part number."
             lede="Different industries describe the same hole in different words. Pick the work you do and the site speaks your vocabulary."
           />
-          <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger="4" className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {applications.map((application) => (
               <ApplicationCard
                 key={application.slug}
@@ -253,7 +253,7 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="on-dark border border-ink bg-ink shadow-float">
+            <div data-reveal className="on-dark border border-ink bg-ink shadow-float">
               <div
                 aria-hidden
                 className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-cyan/80"
@@ -281,7 +281,7 @@ export default async function HomePage() {
         />
         <Container>
           <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div className="flex flex-col gap-6">
+            <div data-reveal className="flex flex-col gap-6">
               <Eyebrow onDark>Inventory and sourcing</Eyebrow>
               <h2 className="display-2 text-white">
                 Inventory matters when the rig is waiting.
@@ -308,7 +308,11 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="border border-white/12 border-t-2 border-t-orange bg-charcoal/90 p-6 shadow-float backdrop-blur-sm md:p-8">
+            <div
+              data-reveal
+              style={{ "--reveal-delay": "150ms" } as React.CSSProperties}
+              className="border border-white/12 border-t-2 border-t-orange bg-charcoal/90 p-6 shadow-float backdrop-blur-sm md:p-8"
+            >
               <h3 className="font-display text-xl font-bold text-white [font-stretch:86%]">
                 What an availability status means here
               </h3>
@@ -349,7 +353,7 @@ export default async function HomePage() {
               </ButtonLink>
             }
           />
-          <div className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger="4" className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <ServiceCard key={service.slug} service={service} />
             ))}
@@ -365,7 +369,7 @@ export default async function HomePage() {
       {/* Custom solutions — editorial split with workshop material */}
       <Section surface="ink" className="py-0 md:py-0">
         <div className="grid lg:grid-cols-2">
-          <div aria-hidden className="relative min-h-80 overflow-hidden lg:min-h-full">
+          <div aria-hidden data-reveal="fade" className="relative min-h-80 overflow-hidden lg:min-h-full">
             {/* Macro detail of approved Bitco tooling — craftsmanship, not a product claim */}
             <Image
               src="/scenes/macro-milltooth.webp"
@@ -377,7 +381,7 @@ export default async function HomePage() {
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,23,34,0.1)_55%,#101722)] max-lg:bg-[linear-gradient(180deg,rgba(16,23,34,0.1)_55%,#101722)]" />
           </div>
           <div className="container-shell py-18 md:py-24 lg:max-w-none lg:py-28 lg:pl-16 xl:pl-20">
-            <div className="flex max-w-xl flex-col gap-6">
+            <div data-reveal className="flex max-w-xl flex-col gap-6">
               <Eyebrow onDark>Custom tools</Eyebrow>
               <h2 className="display-2 text-white">
                 When the catalog does not fit the job.
@@ -438,7 +442,7 @@ export default async function HomePage() {
             eyebrow="How it works"
             title="Find a likely fit. Confirm it with a specialist."
           />
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          <ol data-reveal-stagger className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {howItWorks.map((step) => (
               <li key={step.step} className="flex flex-col gap-4 border-t-2 border-navy pt-6">
                 <div className="flex items-end justify-between">
@@ -471,7 +475,7 @@ export default async function HomePage() {
               </ButtonLink>
             }
           />
-          <div className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-stagger className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {resources.slice(0, 6).map((article) => (
               <ResourceCard key={article.slug} article={article} />
             ))}
@@ -494,7 +498,7 @@ export default async function HomePage() {
           className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#101722_0%,rgba(16,23,34,0.93)_45%,rgba(16,23,34,0.45)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(16,23,34,0.85),#101722)]"
         />
         <Container className="relative">
-          <div className="max-w-3xl">
+          <div data-reveal className="max-w-3xl">
             <Eyebrow onDark>Talk to Bitco</Eyebrow>
             <h2 className="display-1 mt-6 text-white">
               Bring us the hole, the formation, or the problem.

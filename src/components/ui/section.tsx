@@ -74,7 +74,7 @@ export function Eyebrow({
       )}
       {...props}
     >
-      <span aria-hidden className="inline-block h-0.5 w-7 bg-orange" />
+      <span aria-hidden className="reveal-rule inline-block h-0.5 w-7 bg-orange" />
       {children}
     </p>
   );
@@ -101,6 +101,7 @@ export function SectionHeading({
 }) {
   return (
     <div
+      data-reveal
       className={cn(
         "flex flex-col gap-6",
         align === "center" && "items-center text-center",

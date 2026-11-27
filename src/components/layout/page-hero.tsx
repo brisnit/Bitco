@@ -73,10 +73,10 @@ export function PageHero({
             aside && "lg:flex-row lg:items-end lg:justify-between",
           )}
         >
-          <div className="max-w-3xl">
+          <div className="hero-in max-w-3xl">
             {eyebrow ? (
               <p className="eyebrow flex items-center gap-3 text-cyan">
-                <span aria-hidden className="inline-block h-0.5 w-7 bg-orange" />
+                <span aria-hidden className="reveal-rule inline-block h-0.5 w-7 bg-orange" />
                 {eyebrow}
               </p>
             ) : null}
@@ -90,7 +90,11 @@ export function PageHero({
               <div className="mt-7 flex flex-wrap gap-3">{actions}</div>
             ) : null}
           </div>
-          {aside ? <div className="shrink-0">{aside}</div> : null}
+          {aside ? (
+            <div className="hero-in shrink-0" style={{ "--d": 2 } as React.CSSProperties}>
+              {aside}
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>

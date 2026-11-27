@@ -354,6 +354,114 @@
   animation: bitco-dot 1.1s ease-in-out infinite;
 }
 
+/* --------------------------------------------------------------------------
+   LAZY REVEAL — content settles into place as it scrolls into view.
+   Driven by <RevealObserver/>. Uses animations (not transitions) so the
+   reveal never interferes with an element's own hover transitions.
+   Hidden only when JS has opted in (`html.reveal-ready`) and the reader
+   has not asked for reduced motion; a timed fallback lifts it regardless.
+   -------------------------------------------------------------------------- */
+
+@keyframes bitco-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bitco-reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bitco-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slow photographic settle — the hero scene "racks focus" on load. */
+@keyframes bitco-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready [data-reveal]:not(.is-revealed),
+  .reveal-ready [data-reveal-stagger] > :not(.is-revealed) {
+    opacity: 0;
+  }
+
+  .reveal-ready [data-reveal].is-revealed,
+  .reveal-ready [data-reveal-stagger] > .is-revealed {
+    animation: bitco-reveal 1s var(--ease-industrial) var(--reveal-delay, 0ms)
+      backwards;
+  }
+
+  .reveal-ready [data-reveal="fade"].is-revealed {
+    animation-name: bitco-reveal-fade;
+    animation-duration: 1.4s;
+  }
+
+  /* Row-aware stagger: siblings on the same row arrive one after another. */
+  [data-reveal-stagger] > :nth-child(3n + 2) {
+    --reveal-delay: 110ms;
+  }
+  [data-reveal-stagger] > :nth-child(3n + 3) {
+    --reveal-delay: 220ms;
+  }
+  [data-reveal-stagger="4"] > :nth-child(n) {
+    --reveal-delay: 0ms;
+  }
+  [data-reveal-stagger="4"] > :nth-child(4n + 2) {
+    --reveal-delay: 90ms;
+  }
+  [data-reveal-stagger="4"] > :nth-child(4n + 3) {
+    --reveal-delay: 180ms;
+  }
+  [data-reveal-stagger="4"] > :nth-child(4n + 4) {
+    --reveal-delay: 270ms;
+  }
+
+  /* The orange rule draws itself in, echoing the logo bar. */
+  .reveal-ready .is-revealed .reveal-rule {
+    transform-origin: left center;
+    animation: bitco-rule 0.9s var(--ease-industrial)
+      calc(var(--reveal-delay, 0ms) + 250ms) backwards;
+  }
+
+  /* Above-the-fold entrance: staggered on first paint, no observer needed. */
+  .hero-in {
+    animation: bitco-reveal 1.1s var(--ease-industrial)
+      calc(var(--d, 0) * 110ms + 80ms) backwards;
+  }
+  .hero-in .reveal-rule,
+  .hero-in.reveal-rule {
+    transform-origin: left center;
+    animation: bitco-rule 1s var(--ease-industrial) 0.5s backwards;
+  }
+  .hero-scene {
+    animation: bitco-settle 2.6s var(--ease-industrial) backwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

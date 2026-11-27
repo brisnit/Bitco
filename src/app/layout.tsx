@@ -3,6 +3,7 @@ import * as React from "react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
+import { RevealObserver, revealBootScript } from "@/components/ui/reveal-observer";
 import {
   JsonLd,
   defaultMetadata,
@@ -50,7 +51,12 @@ export default function RootLayout({
       lang="en"
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${inter.variable} ${robotoMono.variable} h-full`}
+      // The boot script adds `reveal-ready` before hydration.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-warm-white">
         <a
           href="#main"
@@ -64,6 +70,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileActionBar />
+        <RevealObserver />
         <JsonLd
           data={[organizationJsonLd(), localBusinessJsonLd(), websiteJsonLd()]}
         />

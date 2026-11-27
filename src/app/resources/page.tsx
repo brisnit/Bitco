@@ -55,7 +55,7 @@ export default async function ResourcesPage() {
           >
             <Container>
               <SectionHeading eyebrow={category} title={sectionTitle(category)} />
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div data-reveal-stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((article) => (
                   <ResourceCard key={article.slug} article={article} />
                 ))}

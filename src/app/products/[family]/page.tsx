@@ -262,7 +262,7 @@ export default async function FamilyPage({
               </ButtonLink>
             }
           />
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-stagger className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -50,7 +50,7 @@ export default async function ApplicationsPage() {
             title="Built for the formation, rig, and work ahead."
             lede="Each page covers what matters in that application, the conditions that come up, the tool families in play, and exactly what Bitco needs from you to help."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-reveal-stagger="4" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {applications.map((application) => (
               <ApplicationCard key={application.slug} application={application} />
             ))}

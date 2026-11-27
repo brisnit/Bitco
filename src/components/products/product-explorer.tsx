@@ -421,7 +421,7 @@ export function ProductExplorer({
         </p>
 
         {results.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div data-reveal-stagger className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {results.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

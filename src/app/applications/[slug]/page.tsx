@@ -216,7 +216,7 @@ export default async function ApplicationPage({
             title="Where the selection usually lands."
             lede="Which of these is right depends on hole size, formation and what your rig can deliver."
           />
-          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-stagger className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {families.slice(0, 6).map((family) => (
               <FamilyCard key={family.slug} family={family} />
             ))}
